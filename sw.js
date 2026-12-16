@@ -1,6 +1,6 @@
 // Change the build ID whenever a shipped asset changes.
 const PREFIX = 'finleys-turbo:' + self.registration.scope + ':';
-const CACHE = PREFIX + '1.2.0-r1';
+const CACHE = PREFIX + '1.2.1-r1';
 const ASSETS = [
   './','./index.html','./manifest.webmanifest','./css/arcade.css','./css/settings.css',
   './js/app.js','./js/model.js','./js/schema.js','./js/pin.js','./js/catalog.js',
