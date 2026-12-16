@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="410" viewBox="0 0 1200 410" preserveAspectRatio="xMidYMid slice">
+  <title>Sunset at Rocket Ridge Raceway</title>
+  <defs>
+    <linearGradient id="sky" x2="1" y2=".12" gradientUnits="objectBoundingBox">
+      <stop stop-color="#481a29"/><stop offset=".41" stop-color="#9e2837"/><stop offset=".75" stop-color="#f16554"/><stop offset="1" stop-color="#ff9467"/>
+    </linearGradient>
+    <linearGradient id="shade">
+      <stop stop-color="#391722" stop-opacity=".92"/><stop offset=".35" stop-color="#391722" stop-opacity=".80"/><stop offset=".63" stop-color="#391722" stop-opacity="0"/>
+    </linearGradient>
+    <pattern id="dots" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(22)">
+      <circle cx="2" cy="2" r="1.35" fill="#ffd7ac"/>
+    </pattern>
+    <clipPath id="sun"><circle cx="945" cy="121" r="89"/></clipPath>
+  </defs>
+  <rect width="1200" height="410" fill="url(#sky)"/>
+  <path d="M0 0h522L125 410H0z" fill="url(#dots)" opacity=".16"/>
+  <circle cx="945" cy="121" r="103" fill="#ffbc80" opacity=".14"/>
+  <circle cx="945" cy="121" r="89" fill="#ffcf8f"/>
+  <g clip-path="url(#sun)" fill="#fb9972">
+    <path d="M840 158h210l-2 3H832zM835 167h240l-4 4H822zM820 177h270l-6 7H817zM821 191h242v10H821z"/>
+  </g>
+  <g fill="#ffd3a7" opacity=".49">
+    <path d="M622 64h129l-26 3H609zM729 58h44l-11 2h-43zM1053 51h148v4h-172zM832 91h61l-17 3h-56z"/>
+  </g>
+  <g stroke="#ffca96" fill="none" stroke-width="2" opacity=".55">
+    <path d="M1041 70l15-8m-5 15l27-13M770 111l30-11"/>
+  </g>
+  <!-- The ridges use three inks, with broken rock faces in the sun. -->
+  <path d="M0 225l168-19 82-18 50 12 76-45 36 14 85-42 28 19 52-20 40 12 52-31 72 31 43-9 33 8 60-37 19 7 45-47 18 14 42-16 19 13 21-6 49 30 61 6 49-31 41 21 46-28v152H0z" fill="#d75e54"/>
+  <path d="M582 208l85-45 47-8 63-38 29 2 45-29 10 15-35 27-17 28-54 15-40 29zm325-33 64-64 23-6 32-35 31 19 37-5 48 26 58-14v90z" fill="#ee8c70"/>
+  <path d="M0 247l204-29 57-15 69 7 102-33 57 6 86-35 17-22 50-7 13 22 55 16 38-6 68-24 14-23 31-10 9 17 26 13 17-4 36 19 27-8 10-23 28-10 3-24 29 2 13 17 28 7 17 21 35 2 36-30 12-16 34 3 31-20v140H0z" fill="#af4147"/>
+  <g fill="#e87159">
+    <path d="M575 148l17-22 48-7-21 11-11 18-26 11 9-12zm208-9 32-12 14-22 31-10-12 17-14 3-16 22-40 15zm192-18 14-28 29-9 4-24 29 2-21 8-3 23-21 10-10 14zm163 7 25-29 33-2-26 14-11 14z"/>
+  </g>
+  <path d="M0 269l166-16 74-17 64 6 128-28 57 2 89-30 52-12 41 2 43-18 35 3 21 8 20-1 18 6 27 6 59-11 38 0 21-9 35 5 36-16 25 6 20-3 43 11 37-2 33-10 58-3v88H0z" fill="#862f3b"/>
+  <path d="M0 280c239-15 446-66 630-74 153-6 333-15 570-33v237H0z" fill="#cf5c4f"/>
+  <path d="M0 311l648-86 284-17-285 30-473 76zm900-98 300-23v6z" fill="#f59169"/>
+  <!-- A banked S-bend runs across the foreground. -->
+  <path d="M1200 176c-96 9-246 10-270 21-44 20 125 11 65 40-67 33-532 47-751 173h956V262c-117-7-172-11-127-35 37-19-31-23-44-26-23-6 96-12 171-16z" fill="#ffab77"/>
+  <path d="M1200 178c-106 9-235 11-265 20-21 8 45 7 70 15 60 20-101 44-199 63-150 29-382 70-522 134h916V266c-142-6-182-14-141-39 31-18-27-22-42-27-16-6 101-13 183-17z" fill="#49323d"/>
+  <path d="M1200 180c-119 10-208 13-222 17-12 5 38 8 49 17 18 14-34 29-93 45 83-18 127-33 102-48-12-6-37-10-42-12-4-4 123-13 206-17z" fill="#69505a"/>
+  <path d="M1200 268c-99-2-162-8-163-18-36 21-127 53-211 81-90 28-154 51-210 79h584z" fill="#352a35"/>
+  <path d="M283 410c147-68 365-105 548-137-167 31-378 79-503 137zM1200 267c-59 0-107-4-141-9l-17 7c52 7 102 9 158 10z" fill="#fff0ca"/>
+  <path d="M329 410l39-17 26-2-41 19zm75-32 26-10 23-2-28 11zm54-19 23-8 16-2-23 8zm44-16 20-6 14-2-19 6zm38-11 17-6 12-1-18 6zM1152 266l45 1v7l-57-3z" fill="#dc4d4c"/>
+  <g fill="#e6a38a" opacity=".78">
+    <path d="M428 410l84-24-65 24zm147-49 91-26-66 23zm143-43 65-17-46 15zm104-29 54-17-38 14zm77-27 43-14-25 11z"/>
+  </g>
+  <g fill="none" stroke="#532d39" stroke-linecap="round">
+    <path d="M752 198l102-8m-97 13 59-5m-181 24 87-13m370-22 69-4" stroke-width="2.5"/>
+    <path d="M1091 345l109-19m-57 25 57-10M932 394l170-37" stroke="#84504d" stroke-width="3"/>
+  </g>
+  <path d="M0 0h1200v410H0z" fill="url(#shade)"/>
+  <g fill="#fa8065" opacity=".37">
+    <path d="M0 33l116-8L0 38zm0 16 79-7L0 53zm0 267 121-27L0 322zm0 15 88-21L0 335zm276 79 116-55-99 55z"/>
+  </g>
+</svg>

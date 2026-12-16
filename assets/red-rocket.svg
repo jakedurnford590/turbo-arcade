@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="232" viewBox="0 24 560 232">
+  <title>Red Rocket — number 07, a scarlet twin-stripe circuit coupe</title>
+  <defs>
+    <linearGradient id="paint" x1="0" y1="0" x2=".29" y2="1">
+      <stop stop-color="#ff864d"/><stop offset=".38" stop-color="#ff463a"/><stop offset=".7" stop-color="#ed2d31"/><stop offset="1" stop-color="#a9162d"/>
+    </linearGradient>
+    <linearGradient id="glass" x2=".7" y2="1"><stop stop-color="#b5d8dc"/><stop offset=".48" stop-color="#638897"/><stop offset=".49" stop-color="#334656"/><stop offset="1" stop-color="#1c263b"/></linearGradient>
+    <radialGradient id="rubber" cx=".35" cy=".28" r=".82"><stop stop-color="#545765"/><stop offset=".56" stop-color="#313341"/><stop offset=".84" stop-color="#222430"/><stop offset="1" stop-color="#10131a"/></radialGradient>
+    <linearGradient id="machined" x1=".14" y1="0" x2=".78" y2="1"><stop stop-color="#fff5dd"/><stop offset=".25" stop-color="#e0bb85"/><stop offset=".51" stop-color="#727583"/><stop offset=".64" stop-color="#414957"/><stop offset=".88" stop-color="#e0bb85"/><stop offset="1" stop-color="#656d79"/></linearGradient>
+    <g id="wheel">
+      <ellipse cx="2" cy="2" rx="37" ry="43" fill="#151720" stroke="#181822" stroke-width="3"/>
+      <ellipse rx="33" ry="41" fill="url(#rubber)" stroke="#515260" stroke-width="2"/>
+      <ellipse rx="31.8" ry="39" fill="none" stroke="#171923" stroke-width="1.9" stroke-dasharray="2.1 3.1"/>
+      <path d="M-29-13q6-20 24-25m15 1 6 3m8 8 3 5" fill="none" stroke="#96939c" stroke-width="1.6" stroke-linecap="round"/>
+      <g transform="scale(.77 1)">
+        <circle r="31" fill="#1d2431" stroke="url(#machined)" stroke-width="3.4"/>
+        <circle r="24" fill="#77808a"/><circle r="21.8" fill="none" stroke="#424955" stroke-width="2" stroke-dasharray="1.5 4"/>
+        <path d="M17-18q10 6 7 18l-5 4-5-6z" fill="#ff583a" stroke="#373a40" stroke-width="1"/>
+        <g fill="url(#machined)" stroke="#282d3a" stroke-width="1.2" stroke-linejoin="round">
+          <path id="blade" d="M-3 0 -8-23 -7-28 -4-28 1-8 6-27 10-24 6-3 2 2z"/>
+          <use href="#blade" transform="rotate(60)"/>
+          <use href="#blade" transform="rotate(120)"/>
+          <use href="#blade" transform="rotate(180)"/>
+          <use href="#blade" transform="rotate(240)"/>
+          <use href="#blade" transform="rotate(300)"/>
+        </g>
+        <circle r="7.8" fill="#454857" stroke="url(#machined)" stroke-width="2.2"/><circle r="2.8" fill="#e0bb85"/>
+        <path d="M0-5.4h.1M5-1.5h.1M3 4.3h.1M-3 4.3h.1M-5-1.5h.1" stroke="#eee7ce" stroke-width="1.4" stroke-linecap="round"/>
+      </g>
+    </g>
+  </defs>
+  <path d="M15 227c70-20 287-62 457-74 43-3 68 0 69 4 0 7-177 39-277 59-118 22-242 30-249 19-2-2-2-6 0-8z" fill="#231c2b" opacity=".3"/>
+  <!-- Far front tyre and the underside anchor the toy to the road. -->
+  <path d="M47 169q32-21 48 5l-2 23q-4 20-24 17-16-3-19-18zM382 124l41-14 24 19-33 19z" fill="#191b25" stroke="#14141e" stroke-width="4"/>
+  <path d="M36 168l126-30 258-40 112 24-7 27-66 28-245 50-54-1-119-25z" fill="#25232c" stroke="#201923" stroke-width="4" stroke-linejoin="round"/>
+  <!-- Rear wing; two supports are visible below the painted upper plane. -->
+  <path d="M465 78l-4 22 13-3 6-20zm35-3-5 22 9-2 9-21z" fill="#3e3441" stroke="#281f29" stroke-width="3.5"/>
+  <path d="M435 75l60-13 42 0 2 9-70 16-33-4z" fill="#aa1c31" stroke="#2b1d28" stroke-width="3.6" stroke-linejoin="round"/>
+  <path d="M439 74l55-12 36 1-62 14z" fill="#ff6d51"/><path d="M532 60l10-2 1 14-11 3z" fill="#252430" stroke="#211a24" stroke-width="3"/>
+  <path d="M24 161l17-14 31-13 37-7 55-18 49-9 51-39q14-9 39-13 42-8 85-4 17 1 32 15l36 30 44-3q19-2 27 6l10 16-2 24-14 13-38 13-42 8-178 38-48 11-44 7-110-17-32-12-9-12z" fill="url(#paint)" stroke="#251923" stroke-width="4.8" stroke-linejoin="round"/>
+  <!-- Cabin and its wraparound, blue-grey glass. -->
+  <path d="M200 103l64-43q12-8 46-13l32-3-27 12-44 46-63 8z" fill="#76263a"/>
+  <path d="M204 101l65-38q14-8 54-13l19-2-38 49-83 12z" fill="url(#glass)" stroke="#28202c" stroke-width="3.2"/>
+  <path d="M218 100l52-34q17-9 52-13l-16 9-30 3-37 30z" fill="#d0e9e5" opacity=".82"/>
+  <path d="M243 101l43-42 13-4-41 45zm48-4 28-37-19 36z" fill="#93bfc8" opacity=".45"/>
+  <path d="M314 96l36-44q28-6 46-4 12 1 24 14l31 28-79 14-60 10z" fill="#221f2c" stroke="#742737" stroke-width="3"/>
+  <path d="M322 95l32-40q20-4 34-3l-1 7-18 40-52 9z" fill="url(#glass)"/>
+  <path d="M398 54q10 1 19 12l24 22-61 10z" fill="#455461"/>
+  <path d="M404 58l27 28-17 2-16-19z" fill="#738b98"/>
+  <path d="M339 84l18-26 19-3-7 6-12 1z" fill="#d3e1de"/>
+  <path d="M314 112l135-24 7 3-143 28z" fill="#fa9a7b"/>
+  <path d="M263 59q21-17 78-20 37-4 55 5l-37 2-19 2-24 5 9-5q-41 4-62 11z" fill="#fc6152" stroke="#502334" stroke-width="2.7"/>
+  <path d="M292 49l42-6 36-1-7 4-44 4z" fill="#ffe6c1"/>
+  <!-- Hood, twin ivory stripes, and body seams. -->
+  <path d="M31 153l42-21 86-20 44-9 74-4 22 10-47 12-63 24-115 19z" fill="#ff5642"/>
+  <path d="M39 150l44-21 119-26 24 0-93 29-57 23zM84 154l59-24 91-27 10 0-91 31-50 21z" fill="#fff0d6"/>
+  <path d="M35 158l46-4 77-14 40-15-37 20-80 16z" fill="#ffad7e"/>
+  <path d="M97 136l34-12 60-13-44 13z" fill="#ffb376"/>
+  <path d="M212 110l55-9 22 8-35 8-14 1 25-8z" fill="#cd2631"/>
+  <path d="M132 146l28-10 16-4 22-5-13 7-37 12z" fill="#9e2732"/>
+  <path d="M170 160q38-42 86-47l42 0-36 8q-45 3-80 40z" fill="#ff8b62"/>
+  <!-- Stepped front bumper and deep radiator. -->
+  <path d="M24 162l32-3 70 4 45-10 7 13-12 26-16 10-84-8-35-10-11-14z" fill="#c4222d" stroke="#69202e" stroke-width="2.4"/>
+  <path d="M28 172l38 5 73 7-10 10-63-4-33-9z" fill="#24232f" stroke="#7f2532" stroke-width="2.3"/>
+  <path d="M39 177l67 8-2 2-61-7zm11 5 39 5-22-1z" fill="#69707a"/>
+  <path d="M18 184l19 3 34 7 72 5 18-4 5 6-22 8-75-8-40-8-12-5z" fill="#272733" stroke="#221c29" stroke-width="3"/>
+  <path d="M20 186l47 10 71 7-22 1-47-5z" fill="#87838b"/>
+  <path d="M26 159l24-4 18 1-5 7-33 1z" fill="#e1e3d4" stroke="#532333" stroke-width="2.7"/>
+  <path d="M114 160l35-10 26-9-10 16-32 13-19-2z" fill="#272a35" stroke="#622737" stroke-width="2.7"/>
+  <path d="M118 161l28-8 22-9-8 9-31 11z" fill="#fff5d7"/>
+  <path d="M131 166l25-9-3 4-20 8z" fill="#ffb462"/>
+  <!-- Side panel, cut-in air channel, rocker, and race livery. -->
+  <path d="M249 149l42-25 152-26 32-7 28 0 16 8-65 8-75 29-126 38z" fill="#fb493e"/>
+  <path d="M251 179l68-33 84-24 43-19-17 35-20 16-159 43z" fill="#c5192e"/>
+  <path d="M302 153l57-20 47-12-24 23-71 20z" fill="#e82a34"/>
+  <path d="M423 119l20-15-12 25-8 10-23 7z" fill="#722337" stroke="#792237" stroke-width="2"/>
+  <path d="M427 123l8-12-8 20-7 6z" fill="#30232e"/>
+  <path d="M250 185l70-22 90-27-23 14-140 45z" fill="#ff885d"/>
+  <path d="M246 198l189-47 5 5-16 10-182 39z" fill="#452b39" stroke="#2b202a" stroke-width="2.5"/>
+  <path d="M258 199l133-35 30-5-17 6-133 34z" fill="#fa7660"/>
+  <path d="M309 117l-20 16-10 37 15 6 94-27 23-39" fill="none" stroke="#962234" stroke-width="2.1"/>
+  <path d="M394 116l16-4-2 4-14 3z" fill="#551e2f"/>
+  <path d="M300 110l-3 9 8 4 15-5 3-7-11-3z" fill="#f54b3f" stroke="#422132" stroke-width="2.5"/>
+  <path d="M306 111l12 1-8 2z" fill="#ffbe89"/>
+  <g transform="matrix(1 -.23 -.20 .95 323 136)" fill="#fff1d5">
+    <path fill-rule="evenodd" d="M4 0h13l3 3v14l-4 4H3l-3-3V4zm3 5-1 1v10h7l1-1V5z"/>
+    <path d="M24 0h20v5L32 21h-8L37 6H24z"/>
+  </g>
+  <g fill="#ffca91"><path d="M262 133l11-3-4 3-10 3zm-1 6 10-3-4 3-9 3zm-1 6 9-3-4 3-8 3z"/></g>
+  <!-- Recessed wheel wells, independently drawn near wheels and fender lips. -->
+  <path d="M166 204q-2-27 14-49 14-20 34-19 34 1 38 42l-2 17-12 9-61 15zM437 155q-3-32 14-52 9-11 24-12 29 0 31 32l-2 17-12 13-48 16z" fill="#201d29" stroke="#692837" stroke-width="3"/>
+  <!-- Cast shut lines, fasteners and vents catch the pit-lane lights. -->
+  <g fill="none" stroke-linecap="round"><path d="M368 132l18-5m-19 8 14-4m-15 7 11-3" stroke="#8e1b2d" stroke-width="1.8"/><path d="M76 162l25-4m-22 7 14-2" stroke="#ffb47b" stroke-width="1.8"/></g>
+  <g fill="#fff1d2"><circle cx="281" cy="110" r="1.4"/><circle cx="389" cy="115" r="1.1"/><path d="M352 152l13-4-2 2-13 4z"/></g>
+  <use href="#wheel" transform="translate(212 183) rotate(9) scale(1.04 1.07)"/>
+  <use href="#wheel" transform="translate(475 130) rotate(9) scale(.84 .89)"/>
+  <path d="M161 206q1-36 20-56 14-17 34-17 30 0 38 40-10-29-28-33-20-6-38 13-16 16-21 47zM432 153q0-38 24-58 11-9 27-7 19 4 25 29-9-22-26-24-22-3-36 20-8 14-10 36z" fill="#f46b50" stroke="#852738" stroke-width="2.2"/>
+  <path d="M181 148q20-24 45-17l11 6q-27-12-51 9zM451 98q14-16 33-12l5 3q-17-5-33 6z" fill="#ffd4a0"/>
+  <path d="M505 96l21-3 6 7-24 4z" fill="#7d2031" stroke="#532232" stroke-width="2"/><path d="M510 97l16-2 3 3-18 3z" fill="#ffad69"/>
+  <path d="M508 132l24-9-1 7-23 10z" fill="#3e303b"/><path d="M508 138l19-7-5 6-15 6z" fill="#f97153"/>
+</svg>

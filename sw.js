@@ -1,0 +1,38 @@
+// Change the build ID whenever a shipped asset changes.
+const PREFIX = 'finleys-turbo:' + self.registration.scope + ':';
+const CACHE = PREFIX + '1.2.0-r1';
+const ASSETS = [
+  './','./index.html','./manifest.webmanifest','./css/arcade.css','./css/settings.css',
+  './js/app.js','./js/model.js','./js/schema.js','./js/pin.js','./js/catalog.js',
+  './js/settings.js','./js/avatars.js','./js/icons.js','./js/zones.js','./js/pwa.js',
+  './assets/badge.svg','./assets/hero-track.svg','./assets/red-rocket.svg','./assets/blue-lightning.svg',
+  './assets/toxic-turbo.svg','./assets/golden-phantom.svg','./assets/game-zone.svg','./assets/adventure.svg',
+  './assets/brain-boost.svg','./assets/maths-racing.svg','./assets/icon-180.png','./assets/icon-192.png','./assets/icon-512.png'
+];
+self.addEventListener('install', event => {
+  event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(ASSETS.map(path =>
+    new Request(new URL(path, self.registration.scope), {cache:'reload'})
+  ))));
+});
+// A new build waits for open arcade windows to close before replacing their shell.
+self.addEventListener('activate', event => {
+  event.waitUntil((async () => {
+    const keys = await caches.keys();
+    await Promise.all(keys.filter(k => k.startsWith(PREFIX) && k!==CACHE).map(k => caches.delete(k)));
+    await self.clients.claim();
+  })());
+});
+self.addEventListener('fetch', event => {
+  if (event.request.method !== 'GET' || !event.request.url.startsWith(self.registration.scope)) return;
+  event.respondWith((async () => {
+    const cache=await caches.open(CACHE);
+    const url = new URL(event.request.url);
+    url.search = '';
+    const index = new URL('index.html', self.registration.scope);
+    if (event.request.mode === 'navigate' && (url.href === self.registration.scope || url.href === index.href)) {
+      return await cache.match(index) || fetch(event.request);
+    }
+    return await cache.match(event.request) || fetch(event.request);
+  })());
+});
+
