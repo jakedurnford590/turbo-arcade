@@ -1,11 +1,13 @@
 // Change the build ID whenever a shipped asset changes.
 const PREFIX = 'finleys-turbo:' + self.registration.scope + ':';
-const CACHE = PREFIX + '1.2.1-r1';
+const CACHE = PREFIX + '2.1.3-r1';
 const ASSETS = [
-  './','./index.html','./manifest.webmanifest','./css/arcade.css','./css/settings.css',
+  './','./index.html','./manifest.webmanifest','./css/arcade.css','./css/settings.css','./css/game.css',
+  './js/grid-game.js','./js/noughts.js','./js/match.js','./js/round-result.js',
   './js/app.js','./js/model.js','./js/schema.js','./js/pin.js','./js/catalog.js',
   './js/settings.js','./js/avatars.js','./js/icons.js','./js/zones.js','./js/pwa.js',
   './assets/badge.svg','./assets/hero-track.svg','./assets/red-rocket.svg','./assets/blue-lightning.svg',
+  './assets/orange-outlaw.svg','./assets/midnight-drift.svg','./assets/rally-rebel.svg','./assets/purple-viper.svg','./assets/arctic-beast.svg','./assets/crimson-gt.svg','./assets/neon-phantom.svg','./assets/inferno-x.svg',
   './assets/toxic-turbo.svg','./assets/golden-phantom.svg','./assets/game-zone.svg','./assets/adventure.svg',
   './assets/brain-boost.svg','./assets/maths-racing.svg','./assets/icon-180.png','./assets/icon-192.png','./assets/icon-512.png'
 ];

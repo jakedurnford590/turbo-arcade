@@ -24,6 +24,7 @@
         </g>
         <circle r="7.8" fill="#454857" stroke="url(#machined)" stroke-width="2.2"/><circle r="2.8" fill="#c4ebf7"/>
         <path d="M0-5.4h.1M5-1.5h.1M3 4.3h.1M-3 4.3h.1M-5-1.5h.1" stroke="#eee7ce" stroke-width="1.4" stroke-linecap="round"/>
+        <circle r="28" fill="none" stroke="#f6f1dc" stroke-width="3.6"/><circle r="7" fill="#394c68" stroke="#e7dfcf" stroke-width="2"/>
       </g>
     </g>
     <linearGradient id="glass" x2=".6" y2="1"><stop stop-color="#c4eced"/><stop offset=".49" stop-color="#6593a7"/><stop offset=".5" stop-color="#435e76"/><stop offset="1" stop-color="#253648"/></linearGradient>
@@ -73,4 +74,16 @@
   <path d="M155 211q0-35 22-62 18-21 41-20 29 3 38 37-11-30-35-32-36-5-55 46l-5 25zM425 159q-2-39 22-64 17-15 37-9 15 4 22 22-10-16-25-17-23-5-40 20-9 15-12 43z" fill="#59baf1" stroke="#274969" stroke-width="2"/>
   <path d="M186 143l11-9q18-9 33-2-21-3-44 11zm262-45q13-14 30-13l11 4q-23-5-41 9z" fill="#c5eff9"/>
   <path d="M499 94l15 0 6 9-17 3z" fill="#ee7755" stroke="#273a52" stroke-width="2.4"/><path d="M507 127l17-7-2 10-18 8z" fill="#30465c"/>
+<!-- Rally lamp pod, gravel flaps, white competition graphics and skid plate. -->
+  <path d="m54 158 59 7-1 15-59-8z" fill="#243644" stroke="#152539" stroke-width="3"/>
+  <g transform="matrix(1 .12 -.05 1 65 164)" fill="#fff2a5" stroke="#395765" stroke-width="2.8">
+    <circle r="10"/><circle cx="22" r="10"/><circle cx="44" r="10"/>
+    <path d="m-6 0 12 0m10 0h12m10 0h12" fill="none" stroke="#ffc759" stroke-width="2"/>
+  </g>
+  <path d="m52 190 80 10-7 7-65-9z" fill="#b1bfba" stroke="#334c60" stroke-width="2"/>
+  <path d="m69 194 3 4m8-3 3 4m9-2 3 4m8-3 3 4" stroke="#536a78" stroke-width="2.2"/>
+  <path d="m243 190 14-6-4 26-12 4zm254-54 12-5-1 20-11 5z" fill="#284a66" stroke="#1a2f41" stroke-width="2"/>
+  <path d="m337 48 14-13 35-5 12 3-8 8z" fill="#2c6184" stroke="#203b54" stroke-width="2.5"/><path d="m349 40 7-5 25-3-6 4z" fill="#9addf2"/>
+  <g transform="matrix(1 -.25 -.17 1 402 56)"><rect width="32" height="24" rx="3" fill="#ffecae"/><path d="M4 4h10v8l-6 4v1h7v3H3v-7l7-5V7H4zm14 0h10v3l-6 13h-5l7-12h-6z" fill="#265475"/></g>
+  <path d="m503 96 12-1 4 5-15 2zm3 10 13-3 1 3-13 4z" fill="#ffb46c"/>
 </svg>

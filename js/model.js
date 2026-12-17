@@ -96,6 +96,11 @@ export function createStore(storage = browserStorage()) {
     if (epoch !== start) throw new Error('The grown-up area is locked. Please try again.');
   }
 
+  function credit(driver, reward) {
+    driver.xp = Math.min(Number.MAX_SAFE_INTEGER, driver.xp + reward.xp);
+    driver.level = 1 + Math.floor(driver.xp / XP_PER_LEVEL);
+    driver.coins = Math.min(Number.MAX_SAFE_INTEGER, driver.coins + reward.coins);
+  }
   return {
     get state() {
       const { pin, ...publicData } = data;
@@ -213,6 +218,16 @@ export function createStore(storage = browserStorage()) {
         driver.selectedCar = carId;
       });
     },
+    setCarGoal(id, carId) {
+      mutate(next => {
+        const driver = findDriver(next, id);
+        if (carId !== null) {
+          pickCar(carId);
+          if (driver.ownedCars.includes(carId)) throw new Error('This car is already yours.');
+        }
+        driver.goalCar = carId;
+      });
+    },
     purchaseCar(id, carId) {
       return mutate(next => {
         const car = pickCar(carId);
@@ -221,7 +236,28 @@ export function createStore(storage = browserStorage()) {
         if (driver.coins < car.price) throw new Error('You need more coins for this car.');
         driver.coins -= car.price;
         driver.ownedCars.push(carId);
+        if (driver.goalCar === carId) driver.goalCar = null;
         return true;
+      });
+    },
+    // Commit both racers' receipts, stats and balances in one save.
+    finishRound(receipt, ids, winner) {
+      if (!receipt || ids.length !== 2 || !ids[0] || ids[0] === ids[1] || ![null,0,1].includes(winner)) throw new Error('Invalid round.');
+      return mutate(next => {
+        ids.forEach((id, index) => {
+          if (id === null) return;
+          const driver = findDriver(next, id);
+          if (driver.claimedRewards.includes(receipt)) return;
+          driver.claimedRewards.push(receipt);
+          driver.stats.gamesPlayed++;
+          if (winner === index) driver.stats.gamesWon++;
+          const record = driver.gameStats.noughts || {};
+          const outcome = winner === null ? 'draws' : winner === index ? 'wins' : 'losses';
+          driver.gameStats.noughts = { ...record, [outcome]: (Number.isSafeInteger(record[outcome]) ? record[outcome] : 0) + 1 };
+          driver.recentGames = ['Noughts and Crosses', ...driver.recentGames.filter(name => name !== 'Noughts and Crosses')].slice(0,5);
+          const reward = winner === null ? REWARDS.classicDraw : winner === index ? REWARDS.classicWin : REWARDS.classicComplete;
+          if (driver.learning.rewardsEnabled) credit(driver, reward);
+        });
       });
     },
     // Future games pass a stable completion ID, never an arbitrary payout.
@@ -236,9 +272,7 @@ export function createStore(storage = browserStorage()) {
         driver.claimedRewards.push(completionId);
         if (!driver.learning.rewardsEnabled) return false;
         const reward = kind === 'mathsIndependent' && !driver.learning.independentBonus ? REWARDS.mathsSupported : REWARDS[kind];
-        driver.xp = Math.min(Number.MAX_SAFE_INTEGER, driver.xp + reward.xp);
-        driver.level = 1 + Math.floor(driver.xp / XP_PER_LEVEL);
-        driver.coins = Math.min(Number.MAX_SAFE_INTEGER, driver.coins + reward.coins);
+        credit(driver, reward);
         return true;
       });
     },

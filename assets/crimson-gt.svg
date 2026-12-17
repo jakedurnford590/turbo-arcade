@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="232" viewBox="0 0 560 232">
+  <title>crimson gt — European supercar</title>
+  <defs>
+    <linearGradient id="enamel" x2=".22" y2="1"><stop stop-color="#ffbc8c"/><stop offset=".4" stop-color="#bd2942"/><stop offset=".68" stop-color="#bd2942"/><stop offset="1" stop-color="#731c39"/></linearGradient>
+    <linearGradient id="glass" x2=".35" y2="1"><stop stop-color="#d4eced"/><stop offset=".4" stop-color="#7395a6"/><stop offset=".42" stop-color="#486071"/><stop offset="1" stop-color="#192739"/></linearGradient>
+    <linearGradient id="alloy" x2=".5" y2="1"><stop stop-color="#fff4cd"/><stop offset=".45" stop-color="#b0b7c5"/><stop offset=".5" stop-color="#626674"/><stop offset="1" stop-color="#e1d5bc"/></linearGradient>
+    <clipPath id="shell"><path d="M17 145l26-18 141-24 70-47q43-23 99-9l71 37 54 9q34 4 43 23l-4 35-61 18-319 8-112-14z"/></clipPath><clipPath id="windows"><path d="M195 104l67-44q43-19 84-8l59 31-76 19z"/></clipPath>
+    <g id="wheel"><circle r="48" fill="#272a35" stroke="#171c25" stroke-width="3"/>
+      <circle r="44" fill="none" stroke="#545866" stroke-width="3" stroke-dasharray="2 3"/>
+      <circle r="34" fill="#323946" stroke="#e1dbc5" stroke-width="3"/>
+      <circle r="23" fill="#777e85" stroke="#484d58" stroke-dasharray="2 4" stroke-width="3"/>
+      <path d="M14-21q12 7 10 20l-7 5-5-7z" fill="#ffbc8c"/>
+      
+      <g fill="url(#alloy)" stroke="#30333d" stroke-width="1.6"><path transform="rotate(0)" d="M-4 1l-5-28 6-2 5 17 6-15 3 2-9 27z"/><path transform="rotate(51)" d="M-4 1l-5-28 6-2 5 17 6-15 3 2-9 27z"/><path transform="rotate(103)" d="M-4 1l-5-28 6-2 5 17 6-15 3 2-9 27z"/><path transform="rotate(154)" d="M-4 1l-5-28 6-2 5 17 6-15 3 2-9 27z"/><path transform="rotate(206)" d="M-4 1l-5-28 6-2 5 17 6-15 3 2-9 27z"/><path transform="rotate(257)" d="M-4 1l-5-28 6-2 5 17 6-15 3 2-9 27z"/><path transform="rotate(309)" d="M-4 1l-5-28 6-2 5 17 6-15 3 2-9 27z"/></g>
+      <circle r="8" fill="#731c39" stroke="url(#alloy)" stroke-width="2.5"/><circle r="3" fill="#ffbc8c"/>
+    </g>
+  </defs>
+  <g transform="rotate(-5 280 120)" stroke-linejoin="round">
+    <ellipse cx="279" cy="199" rx="249" ry="9" fill="#202331" opacity=".22"/>
+    <path d="M36 138l162-12 315-11-6 24-68 23-302 11-97-17z" fill="#292c38" stroke="#1b2030" stroke-width="4"/>
+    <path d="M17 145l26-18 141-24 70-47q43-23 99-9l71 37 54 9q34 4 43 23l-4 35-61 18-319 8-112-14z" fill="url(#enamel)" stroke="#262932" stroke-width="4.5"/>
+    <g clip-path="url(#shell)">
+      <path d="M12 114l517-34-13 12-461 40z" fill="#fff3cf" opacity=".37"/>
+      <path d="M15 151l111 4 401-56-6 32-357 52-143-10z" fill="#731c39" opacity=".45"/>
+      <path d="M180 158q52-8 81-31l90-18-25 20-57 7q-37 20-77 24z" fill="#ffbc8c"/>
+      <path d="m230 105-16 32 9 17 95-11 25-42m-14 4 9-1" fill="none" stroke="#731c39" stroke-width="2"/>
+      <path d="M29 153l77 8 398-27-13 10-353 33-110-9z" fill="#303540"/>
+      <path d="m184 164 197-22-15 5-174 21z" fill="#ffbc8c"/>
+      <path d="M97 173a42 44 0 1 1 84 0m205 -8a41 42 0 1 1 82 0" fill="#222431" stroke="#ffbc8c" stroke-width="3"/>
+    </g>
+    <path d="M195 104l67-44q43-19 84-8l59 31-76 19z" fill="url(#glass)" stroke="#242c38" stroke-width="3.8"/>
+    <g clip-path="url(#windows)"><path d="m216 108 72-80h15l-70 83zm29-2 58-68h6l-52 67z" fill="#e3f6ed" opacity=".6"/><path d="m325 34-17 74" stroke="#252f3b" stroke-width="5"/></g>
+    <path d="M444 95l52-7 20 6-22 7z" fill="#bd2942" stroke="#303443" stroke-width="4"/>
+    <path d="M29 139q32-23 80-27l-17 11-60 20z" fill="#fff2c1" stroke="#35414b" stroke-width="2.5"/>
+    <g clip-path="url(#shell)"><path d="M30 138l61 4 12 6-9 7-57-5z" fill="#232936"/><path d="m39 143 52 4m-48 0 43 4" stroke="#8492a1" stroke-width="1.8"/></g>
+    <path d="M318 136q36-32 87-36l-22 27-59 18z" fill="#3b2433" stroke="#fa7c75" stroke-width="2"/><path d="m334 134 47-21-11 10z" fill="#78515d"/>
+    <!-- Enamel highlights, mirror housing and inset rear marker. -->
+    <path d="M211 100l58-35 49-10-17 7-35 10-42 27z" fill="#dff3ec" opacity=".76"/>
+    <path d="M242 106l17-5 7 5-19 6z" fill="url(#enamel)" stroke="#29313e" stroke-width="2.3"/>
+    <path d="M482 104l23 3 7 5-33-3z" fill="#f28a62" stroke="#48353a" stroke-width="2"/>
+    <path d="M64 123l114-19-28 10-83 13z" fill="#ffeed1" opacity=".67"/>
+    <path d="m259 115 43-8-7 6-35 7zm63 43 61-21-13 8-51 17z" fill="#ffa889"/><path d="m475 148 29-8-1 6-27 8z" fill="#44404a" stroke="#c79b92" stroke-width="2"/>
+    <use href="#wheel" transform="translate(140 166) scale(0.68 0.72)"/>
+    <use href="#wheel" transform="translate(430 157) scale(0.65 0.69)"/>
+  </g>
+</svg>

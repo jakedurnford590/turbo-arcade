@@ -26,6 +26,7 @@
         </g>
         <circle r="7.8" fill="#454857" stroke="url(#machined)" stroke-width="2.2"/><circle r="2.8" fill="#ffdd84"/>
         <path d="M0-5.4h.1M5-1.5h.1M3 4.3h.1M-3 4.3h.1M-5-1.5h.1" stroke="#eee7ce" stroke-width="1.4" stroke-linecap="round"/>
+        <circle r="20" fill="#9d8354" stroke="#f7d985" stroke-width="2"/><path id="vane" d="M0-18q9 0 14 8L4-5l3-7z" fill="#3e424b"/><use href="#vane" transform="rotate(60)"/><use href="#vane" transform="rotate(120)"/><use href="#vane" transform="rotate(180)"/><use href="#vane" transform="rotate(240)"/><use href="#vane" transform="rotate(300)"/><circle r="6" fill="#9de2dc" stroke="#51483c" stroke-width="2"/>
       </g>
     </g>
     <linearGradient id="glass" x2=".6" y2="1"><stop stop-color="#c4eced"/><stop offset=".49" stop-color="#6593a7"/><stop offset=".5" stop-color="#435e76"/><stop offset="1" stop-color="#253648"/></linearGradient>
@@ -81,4 +82,12 @@
   <path d="M178 143q19-21 43-17l11 4q-28-6-54 13zm274-48q19-22 41-12-23-4-41 12z" fill="#ffedaf"/>
   <path d="M501 90l21 1 7 8-24 0z" fill="#76392c" stroke="#664d3a" stroke-width="2.5"/><path d="M504 92h17l4 3-19 1z" fill="#ff9e59"/>
   <path d="M511 129l19-9-3 12-19 8z" fill="#363238"/>
+<!-- Floating tail blade, cyan light ribbons and turbine centre-locks. -->
+  <path d="m463 65 2-12 11-3 5 18zm40 15 1-17 7-3 6 22z" fill="#39383d" stroke="#554330" stroke-width="2"/>
+  <path d="m439 53 48-15 39 8 8 9-49-4-34 11z" fill="#c69746" stroke="#554235" stroke-width="2.7"/><path d="m446 53 41-12 36 6-42-2z" fill="#fff2b1"/>
+  <path d="m37 166 28-8 7 0-12 5-22 5zm92-5 44-19-4 6-39 17z" fill="#a9fbef" stroke="#42777b" stroke-width="1.4"/>
+  <path d="m70 177 20 0-10 7-16-1zm28 0 10-1-9 8-10 1zm15-2 16-3-9 9-16 3z" fill="#869b9d"/>
+  <path d="m277 173 40-15 9-8 70-27-13 10-51 19-9 8-45 17z" fill="#98e6df" stroke="#695841" stroke-width="1.3"/>
+  <path d="m370 113 15-7-4 6-15 6zm18-8 14-6-5 6-13 6z" fill="#ffefb0"/>
+  <path d="m504 94 20-1 3 4-21 1z" fill="#affcf3"/><path d="m511 129 17-8 3 3-4 8-17 6-2-3z" fill="#474a52" stroke="#d4c398" stroke-width="1.8"/><path d="m515 131 9-5-1 4-9 4z" fill="#84cfd0"/>
 </svg>

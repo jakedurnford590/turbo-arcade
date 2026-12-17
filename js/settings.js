@@ -62,7 +62,7 @@ function profileList(root, navigate) {
       ${p.id === activeId ? '<span class="st-chip">Driving</span>' : `<button type="button" class="st-secondary" data-driver="${esc(p.id)}" aria-label="Switch to ${esc(p.name)}">Switch</button>`}
     </article>`).join('')}</div>
     <div class="st-actions">${link('edit-profile', 'Edit my driver')}${link('new-profile','+ Add driver','st-primary')}</div>
-    <section class="st-card">${subhead('Racing partner', 'Pick a second driver for future two-player games.')}
+    <section class="st-card">${subhead('Racing partner', 'Pick a second driver for two-player games.')}
       ${select('partner','Second driver',opts([['', 'No second driver'], ...others.map(p => [p.id,p.name])], partnerId || ''))}${message}
     </section>`);
   root.querySelectorAll('[data-driver]').forEach(button => button.addEventListener('click', () => {
@@ -241,7 +241,7 @@ function grownUps(root,navigate,id,notice = '') {
   const choices = profiles.map(p => [p.id,p.name]);
   layout(root,'Grown-up settings','Learning choices stay with each driver. Leaving this area locks it.',`
     <section class="st-card st-driver-select">${avatar(p)}${select('driver','Driver to manage',opts(choices,p.id))}</section>
-    <form class="st-card st-form st-learning">${subhead('Learning &amp; pit stop hints','These choices apply when the games arrive.')}
+    <form class="st-card st-form st-learning">${subhead('Learning &amp; pit stop hints','Hint settings apply to this driver. Maths options are for future games.')}
     <div class="st-two-fields">${select('difficulty','Maths difficulty',options(DIFFICULTIES,l.difficulty))}
     ${select('hintMode','When hints unlock',options(HINT_MODES,l.hintMode))}
     ${select('thinkingTime','Thinking time',opts(Array.from({length:26},(_,i) => [i+5,(i+5)+' seconds']),l.thinkingTime))}

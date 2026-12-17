@@ -48,7 +48,7 @@ export function fields(source, rules, strict = false) {
 
 export function emptyProgress() {
   return {
-    xp: 0, level: 1, coins: 0, ownedCars: [STARTER], selectedCar: STARTER,
+    xp: 0, level: 1, coins: 0, ownedCars: [STARTER], selectedCar: STARTER, goalCar: null,
     carCustomisations: {}, achievements: [], personalBests: {}, adventureProgress: {}, gameStats: {},
     stats: { gamesPlayed: 0, gamesWon: 0, correctMathsAnswers: 0, independentMathsAnswers: 0, supportedMathsAnswers: 0 },
     recentGames: [], claimedRewards: [],
@@ -87,6 +87,7 @@ function restoreProfile(raw) {
   p.coins = natural(raw.coins);
   p.ownedCars = CARS.filter(car => car.id === STARTER || (Array.isArray(raw.ownedCars) && raw.ownedCars.includes(car.id))).map(car => car.id);
   p.selectedCar = p.ownedCars.includes(raw.selectedCar) ? raw.selectedCar : STARTER;
+  p.goalCar = CARS.some(c => c.id === raw.goalCar) && !p.ownedCars.includes(raw.goalCar) ? raw.goalCar : null;
   for (const key of ['carCustomisations', 'gameStats', 'personalBests', 'adventureProgress']) {
     if (isRecord(raw[key])) p[key] = raw[key];
   }

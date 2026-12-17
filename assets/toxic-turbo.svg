@@ -21,6 +21,7 @@
         </g>
         <circle r="7.8" fill="#454857" stroke="url(#machined)" stroke-width="2.2"/><circle r="2.8" fill="#dfded0"/>
         <path d="M0-5.4h.1M5-1.5h.1M3 4.3h.1M-3 4.3h.1M-5-1.5h.1" stroke="#eee7ce" stroke-width="1.4" stroke-linecap="round"/>
+        <circle r="28" fill="none" stroke="#d9ddcd" stroke-width="3"/><circle r="11" fill="url(#machined)" stroke="#29322e" stroke-width="2"/><circle r="5" fill="#414c40"/>
       </g>
     </g>
     <linearGradient id="glass" x2=".6" y2="1"><stop stop-color="#c4eced"/><stop offset=".49" stop-color="#6593a7"/><stop offset=".5" stop-color="#435e76"/><stop offset="1" stop-color="#253648"/></linearGradient>
@@ -76,4 +77,13 @@
   <path d="M157 212q1-37 23-64 16-19 39-20 26 0 37 28-15-23-38-22-37 3-53 60l-3 15zM431 157q0-38 24-63 17-16 36-10 15 4 22 25-10-20-27-21-22-2-38 24-10 15-13 40z" fill="#afda6a" stroke="#52733c" stroke-width="2.3"/>
   <path d="M181 145q16-18 35-19l14 2q-25-2-49 17zm277-52q17-16 37-8-23-3-37 8z" fill="#eef9b0"/>
   <path d="M509 86l15 0 7 6-18 4z" fill="#ba4b39" stroke="#3c4e36" stroke-width="2.5"/><path d="M509 136l21-9-2 9-21 9z" fill="#c7cbb9" stroke="#455244" stroke-width="2.5"/>
+<!-- Stacked blower intake, satin-black tail kick and four lamp crossbars. -->
+  <path d="m137 117 6-17 42-12 20 3 5 11-17 7z" fill="#99a7a8" stroke="#34423d" stroke-width="2.8"/>
+  <path d="m141 110 5-8 38-11 13 2-12 5z" fill="#eef4da"/><path d="m140 114 46-13 16-3-4 6-54 15z" fill="#293238"/>
+  <path d="m150 111-2 5m11-8-2 6m12-9-2 6m13-9-3 7" stroke="#a1b1ab" stroke-width="2"/>
+  <path d="m479 83 13-12 38-5 6 5-9 10-30 7z" fill="#343c3d" stroke="#29332e" stroke-width="2.7"/><path d="m495 74 32-5-11 5-24 4z" fill="#98a689"/>
+  <path d="m28 162 24 2m79 7 31-7" fill="none" stroke="#59635a" stroke-width="1.8"/>
+  <path d="m320 164 12-25 9-3-13 26zm15-5 12-25 6-2-12 25z" fill="#eff4ae"/>
+  <g transform="matrix(1 -.27 -.12 1 268 192)"><path d="M0 0h143l7 4-3 4H0z" fill="#737e80" stroke="#34413b" stroke-width="2"/><path d="M7 1h127v2H7z" fill="#e6e8d4"/><ellipse cx="143" cy="4" rx="6" ry="4" fill="#263232" stroke="#c9ccc1" stroke-width="2"/></g>
+  <path d="m513 87 4-1 3 5-4 1zm7-1 4-1 4 5-5 1z" fill="#ffbd78"/>
 </svg>
