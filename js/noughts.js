@@ -1,3 +1,4 @@
+import {opponentColour} from './game-colours.js';
 import {roundResult} from './round-result.js';
 import {store} from './model.js';
 import {avatar} from './avatars.js';
@@ -14,11 +15,11 @@ const emblems = [
 function symbol(owner) {
   return '<span class="sr-only">'+marks[owner]+'</span><svg aria-hidden="true" viewBox="0 0 48 48">'+emblems[owner]+'</svg>';
 }
-const bot = {name:'Computer',number:'CPU',avatar:'robot',color:'#2577aa',selectedCar:'blue-lightning'};
+const bot = {name:'Computer',number:'CPU',avatar:'robot',selectedCar:'blue-lightning'};
 const exitLink = '<a class="secondary" href="#game-zone">Return to Game Zone</a>';
 
 export function openGrid(root) {
-  let match, round, timer, shown, since, placed, result;
+  let racers, match, round, timer, shown, since, placed, result;
   const driver = store.active;
   const partners = store.state.profiles.filter(p => p.id !== driver.id);
   root.innerHTML = `<section class="grid-game setup-game"><h1>Noughts and Crosses</h1><p>Get three of your marks in a row to win.</p>
@@ -39,6 +40,7 @@ export function openGrid(root) {
     const partner = local ? partners.find(p=>p.id===form.elements.partner.value) : null;
     if (local && !partner) return;
     match = createMatch(driver,partner,form.elements.difficulty.value,!local || form.elements.hints.checked);
+    racers = [driver, {...(partner || bot), color:opponentColour(driver.color, partner?.color)}];
     start();
   };
   function start() {
@@ -62,7 +64,7 @@ export function openGrid(root) {
       let title = resultMessage(match,round);
       if (!round.line) title = before.map(p => p.name).join(' & ') + ', a draw! Great teamwork!';
       else if (!match.players[round.turn]) title = 'Nice try, ' + driver.name + '! The computer wins this round.';
-      result = roundResult(title, before, store.state.profiles);
+      result = roundResult(title, before, store.state.profiles, racers, round.line ? racers[round.turn].color : null);
     }
     beginTurn();
   }
@@ -77,15 +79,14 @@ export function openGrid(root) {
     const target = useful[0];
     const clue = ['','Look for two marks in a row. Can you make three, or block three?',
       'Try a square with a dashed edge.', 'Try row '+(Math.floor(target/3)+1)+', square '+(target%3+1)+' from the left.'][shown];
-    root.innerHTML = `<section class="grid-game arcade-arena ${done?'finished':''}"><h1>Noughts and Crosses</h1><div class="racers">${match.players.map((player,i)=>{
-      const p = player || bot;
+    root.innerHTML = `<section class="grid-game arcade-arena ${done?'finished':''}"><h1>Noughts and Crosses</h1><div class="racers">${racers.map((p,i)=>{
       return `<div class="racer ${!done && i===t?'on-turn':''}" style="--paint:${p.color}">${avatar(p)}<div><strong>${escape(p.name)}</strong><small>${marks[i]} · #${escape(p.number)}</small></div><b aria-label="${match.scores[i]} wins">${match.scores[i]}</b><img class="race-car" src="./assets/${p.selectedCar}.svg" alt=""></div>`;
     }).join('')}</div><small>Round ${match.rounds} · Draws: ${match.draws}</small>
-    <p class="turn-note ${newTurn?'turn-in':''}" style="--paint:${(current||bot).color}" role="status">${done ? "Round complete" : escape((current||bot).name)+'’s turn · '+marks[t]}</p>
+    <p class="turn-note ${newTurn?'turn-in':''}" style="--paint:${racers[t].color}" role="status">${done ? "Round complete" : escape((current||bot).name)+'’s turn · '+marks[t]}</p>
     <div class="race-board" aria-label="Playing board">${round.board.map((owner,i)=>{
       const marked = owner !== null;
       const hint = shown===3 ? i===target : useful.includes(i);
-      return `<button data-cell="${i}" class="${newTurn && placed===i?'placed':''} ${round.line?.includes(i)?'win-cell':''} ${hint?'hint-cell':''}" style="--paint:${marked?(match.players[owner]||bot).color:'#242832'}" aria-label="Row ${Math.floor(i/3)+1}, column ${i%3+1}: ${marked?marks[owner]:'empty'}${hint?', suggested':''}" ${done || marked || !current?'disabled':''}>${marked?symbol(owner):''}</button>`;
+      return `<button data-cell="${i}" class="${newTurn && placed===i?'placed':''} ${round.line?.includes(i)?'win-cell':''} ${hint?'hint-cell':''}" style="--paint:${marked?racers[owner].color:'#242832'}" aria-label="Row ${Math.floor(i/3)+1}, column ${i%3+1}: ${marked?marks[owner]:'empty'}${hint?', suggested':''}" ${done || marked || !current?'disabled':''}>${marked?symbol(owner):''}</button>`;
     }).join('')}</div>
     ${hints ? `<div class="pit-hint"><button class="secondary" data-hint ${ready?'':'disabled'}>Pit Stop Hint <b>${settings.maxHints-shown} left</b></button><span role="status">${clue || (ready ? (settings.autoSuggest?'Want a clue?':'') : settings.hintMode==='Attempt First'?'Make a move first.':'Take a thinking moment.')}</span></div>` : ''}
     ${result}

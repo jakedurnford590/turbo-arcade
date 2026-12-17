@@ -5,13 +5,14 @@ export function escapeText(value) {
 }
 
 // Display the actual transaction delta, including sessions with rewards turned off.
-export function roundResult(title, before, after) {
-  return `<section class="round-result" aria-label="Round results"><h2>${escapeText(title)}</h2>
+export function roundResult(title, before, after, racers, winnerColour) {
+  return `<section class="round-result" style="border-top-color:${winnerColour || '#ffbe49'}" aria-label="Round results"><h2>${escapeText(title)}</h2>
     <div class="reward-grid">${before.map(driver => {
       const saved = after.find(p => p.id === driver.id);
       const next = CARS.find(car => car.id === saved.goalCar) || CARS.find(car => !saved.ownedCars.includes(car.id));
       const progress = next ? Math.min(saved.coins,next.price) : 0;
-      return `<article><strong>${escapeText(saved.name)}</strong>
+      const seat = racers.findIndex(p => p.id === driver.id);
+      return `<article style="--paint:${racers[seat].color}"><strong><span class="result-mark">${seat === 0 ? 'X' : 'O'}</span> ${escapeText(saved.name)}</strong>
         <div class="reward-values"><b>+${saved.xp-driver.xp} XP</b><b>+${saved.coins-driver.coins} coins</b></div>
         ${next ? `<small>${escapeText(next.name)} · ${progress} / ${next.price} coins</small><progress aria-label="Coins toward ${escapeText(next.name)}" value="${progress}" max="${next.price}"></progress>` : '<small>Garage collection complete!</small>'}</article>`;
     }).join('')}</div></section>`;

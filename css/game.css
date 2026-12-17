@@ -99,3 +99,4 @@ body:has(.arcade-arena) {
   .arcade-arena .race-board { width:min(100%,32svh,270px); min-width:min(175px,100%); }
   .arcade-arena.finished .race-board { width:140px; min-width:0; }
 }
+.result-mark { display:inline-block; background:#14181f; color:white; border-bottom:3px solid var(--paint); padding:0 .35em; }
