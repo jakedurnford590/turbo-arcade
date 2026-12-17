@@ -240,6 +240,22 @@ export function createStore(storage = browserStorage()) {
         return true;
       });
     },
+    finishWorkshop(receipt, ids, outcome) {
+      if (!receipt.startsWith('workshop:') || !['independent','assisted','guided'].includes(outcome) ||
+          !ids.length || ids.length > 2 || new Set(ids).size !== ids.length) throw new Error('Invalid workshop result.');
+      return mutate(next => {
+        for (const id of ids) {
+          const p = findDriver(next, id);
+          if (p.claimedRewards.includes(receipt)) continue;
+          p.claimedRewards.push(receipt);
+          p.stats.gamesPlayed++;
+          const counts = p.gameStats.workshop ||= {};
+          counts[outcome] = (Number.isSafeInteger(counts[outcome]) ? counts[outcome] : 0) + 1;
+          p.recentGames = ['Build-a-Racer', ...p.recentGames.filter(n => n !== 'Build-a-Racer')].slice(0,5);
+          if (p.learning.rewardsEnabled) credit(p, outcome === 'guided' ? REWARDS.classicComplete : REWARDS.classicWin);
+        }
+      });
+    },
     // Commit both racers' receipts, stats and balances in one save.
     finishRound(receipt, ids, winner) {
       if (!receipt || ids.length !== 2 || !ids[0] || ids[0] === ids[1] || ![null,0,1].includes(winner)) throw new Error('Invalid round.');

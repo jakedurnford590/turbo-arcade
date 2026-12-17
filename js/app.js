@@ -3,6 +3,7 @@ import { avatar, renderSettings, leaveSettings } from './settings.js';
 import { zones } from './zones.js';
 import { icon } from './icons.js';
 import './pwa.js';
+import {openWorkshop} from './workshop.js';
 import {openGrid} from './noughts.js';
 let leaveGame;
 
@@ -20,7 +21,7 @@ const tag = (text) => '<span class="kicker"><i></i>'+text+'</span>';
 function masthead(route,p) {
   const nav = [['home','home','Arcade Home'],['garage','garage','My Garage'],['trophies','trophy','Trophy Room']];
   header.innerHTML = `<div class="head-inner"><a class="brand" href="#home" aria-label="Turbo Arcade home"><img src="./assets/badge.svg" alt=""><b>TURBO<span>ARCADE</span></b></a><nav aria-label="Main navigation">${nav.map(([id,ic,label]) => {
-    const active = route===id || (id==='home' && (route==='noughts' || zones.some(z=>z.id===route)));
+    const active = route===id || (id==='home' && (route==='workshop' || route==='noughts' || zones.some(z=>z.id===route)));
     return `<a href="#${id}" class="${active?'current':''}" ${route===id?'aria-current="page"':''}>${icon(ic,17)} ${label}</a>`;
   }).join('')}</nav><div class="head-actions"><a class="head-settings" href="#settings" aria-label="Settings">${icon('settings',21)}</a><a href="#profiles" class="driver-switch" aria-label="Switch driver: ${escape(p.name)}"><span class="small-avatar">${avatar(p)}</span><strong>${escape(p.name)}</strong>${icon('down',15)}</a></div></div>`;
 }
@@ -103,7 +104,7 @@ main.addEventListener('change',event=>{
   main.querySelector('#empty-collection').hidden=count!==0;
 });
 function zonePage(z) {
-  if (z.id === "game-zone") return back+`<section class="future-panel"><div class="future-art"><img src="./assets/game-zone.svg" alt=""></div><div class="future-copy">${tag("CLASSIC GAMES")}<h1>Game Zone</h1><h2>Noughts and Crosses</h2><p>Line up three marks against the computer or another driver.</p><br><a class="primary" href="#noughts">Play Noughts and Crosses ${icon("arrow")}</a><h2>Coming soon</h2><p>Hangman ? Four in a Row</p></div></section>`;
+  if (z.id === "game-zone") return back+`<section class="future-panel"><div class="future-art"><img src="./assets/game-zone.svg" alt=""></div><div class="future-copy">${tag("CLASSIC GAMES")}<h1>Game Zone</h1><h2>Noughts and Crosses</h2><p>Line up three marks against the computer or another driver.</p><br><a class="primary" href="#noughts">Play Noughts and Crosses ${icon("arrow")}</a><h2>Build-a-Racer</h2><p>Find the letters to build a racing car.</p><a class="primary" href="#workshop">Enter the workshop ${icon('arrow')}</a><h2>Coming soon</h2><p>Four in a Row</p></div></section>`;
   return back+`<section class="future-panel"><div class="future-art"><img src="./assets/${z.id}.svg" alt=""></div><div class="future-copy">${tag('COMING SOON · VERSION '+z.release)}<h1>${z.name.toUpperCase()}</h1><p>${z.text}</p><h2>On the starting grid</h2><ul>${z.games.map(name=>'<li>'+icon('flag',16)+name+'</li>').join('')}</ul><a class="primary" href="#home">Back to arcade ${icon('arrow')}</a></div></section>`;
 }
 function trophies(p) {
@@ -133,6 +134,7 @@ function render() {
   if(route==='home') main.innerHTML=home(p);
   else if(route==='garage') main.innerHTML=garage(p);
   else if(route==='trophies') main.innerHTML=trophies(p);
+  else if(route==='workshop') leaveGame=openWorkshop(main);
   else if(route==='noughts') leaveGame=openGrid(main);
   else if(zone) main.innerHTML=zonePage(zone);
   else if(['settings','profiles','edit-profile','new-profile','grown-ups'].includes(route)) renderSettings(main,route,navigate);

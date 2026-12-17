@@ -1,46 +1,46 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="560" height="232" viewBox="0 0 560 232">
   <title>rally rebel — Rally hatchback</title>
   <defs>
-    <linearGradient id="enamel" x2=".22" y2="1"><stop stop-color="#ffc955"/><stop offset=".4" stop-color="#20987b"/><stop offset=".68" stop-color="#20987b"/><stop offset="1" stop-color="#155653"/></linearGradient>
-    <linearGradient id="glass" x2=".35" y2="1"><stop stop-color="#d4eced"/><stop offset=".4" stop-color="#7395a6"/><stop offset=".42" stop-color="#486071"/><stop offset="1" stop-color="#192739"/></linearGradient>
-    <linearGradient id="alloy" x2=".5" y2="1"><stop stop-color="#fff4cd"/><stop offset=".45" stop-color="#b0b7c5"/><stop offset=".5" stop-color="#626674"/><stop offset="1" stop-color="#e1d5bc"/></linearGradient>
-    <clipPath id="shell"><path d="M41 128l38-20 84-6 43-60q46-14 124-13l57 15 34 61 54 8 16 17-5 27-49 15-284 5-106-14z"/></clipPath><clipPath id="windows"><path d="M177 100l38-53q55-12 107-11l51 14 30 50z"/></clipPath>
-    <g id="wheel"><circle r="48" fill="#272a35" stroke="#171c25" stroke-width="3"/>
-      <circle r="44" fill="none" stroke="#545866" stroke-width="3" stroke-dasharray="2 3"/>
-      <circle r="34" fill="#323946" stroke="#e1dbc5" stroke-width="3"/>
-      <circle r="23" fill="#777e85" stroke="#484d58" stroke-dasharray="2 4" stroke-width="3"/>
-      <path d="M14-21q12 7 10 20l-7 5-5-7z" fill="#ffc955"/>
+    <linearGradient id="enamel" x2=".22" y2="1"><stop stop-color="#ffc955" /><stop offset=".4" stop-color="#20987b" /><stop offset=".68" stop-color="#20987b" /><stop offset="1" stop-color="#155653" /></linearGradient>
+    <linearGradient id="glass" x2=".35" y2="1"><stop stop-color="#d4eced" /><stop offset=".4" stop-color="#7395a6" /><stop offset=".42" stop-color="#486071" /><stop offset="1" stop-color="#192739" /></linearGradient>
+    <linearGradient id="alloy" x2=".5" y2="1"><stop stop-color="#fff4cd" /><stop offset=".45" stop-color="#b0b7c5" /><stop offset=".5" stop-color="#626674" /><stop offset="1" stop-color="#e1d5bc" /></linearGradient>
+    <clipPath id="shell"><path d="M41 128l38-20 84-6 43-60q46-14 124-13l57 15 34 61 54 8 16 17-5 27-49 15-284 5-106-14z" /></clipPath><clipPath id="windows"><path d="M177 100l38-53q55-12 107-11l51 14 30 50z" /></clipPath>
+    <g id="wheel"><circle r="48" fill="#272a35" stroke="#171c25" stroke-width="3" />
+      <circle r="44" fill="none" stroke="#545866" stroke-width="3" stroke-dasharray="2 3" />
+      <circle r="34" fill="#323946" stroke="#e1dbc5" stroke-width="3" />
+      <circle r="23" fill="#777e85" stroke="#484d58" stroke-dasharray="2 4" stroke-width="3" />
+      <path d="M14-21q12 7 10 20l-7 5-5-7z" fill="#ffc955" />
       
-      <g fill="url(#alloy)" stroke="#30333d" stroke-width="1.6"><path transform="rotate(0)" d="M-4 1l-5-28 6-2 5 17 6-15 3 2-9 27z"/><path transform="rotate(45)" d="M-4 1l-5-28 6-2 5 17 6-15 3 2-9 27z"/><path transform="rotate(90)" d="M-4 1l-5-28 6-2 5 17 6-15 3 2-9 27z"/><path transform="rotate(135)" d="M-4 1l-5-28 6-2 5 17 6-15 3 2-9 27z"/><path transform="rotate(180)" d="M-4 1l-5-28 6-2 5 17 6-15 3 2-9 27z"/><path transform="rotate(225)" d="M-4 1l-5-28 6-2 5 17 6-15 3 2-9 27z"/><path transform="rotate(270)" d="M-4 1l-5-28 6-2 5 17 6-15 3 2-9 27z"/><path transform="rotate(315)" d="M-4 1l-5-28 6-2 5 17 6-15 3 2-9 27z"/></g>
-      <circle r="8" fill="#155653" stroke="url(#alloy)" stroke-width="2.5"/><circle r="3" fill="#ffc955"/>
+      <g fill="url(#alloy)" stroke="#30333d" stroke-width="1.6"><path transform="rotate(0)" d="M-4 1l-5-28 6-2 5 17 6-15 3 2-9 27z" /><path transform="rotate(45)" d="M-4 1l-5-28 6-2 5 17 6-15 3 2-9 27z" /><path transform="rotate(90)" d="M-4 1l-5-28 6-2 5 17 6-15 3 2-9 27z" /><path transform="rotate(135)" d="M-4 1l-5-28 6-2 5 17 6-15 3 2-9 27z" /><path transform="rotate(180)" d="M-4 1l-5-28 6-2 5 17 6-15 3 2-9 27z" /><path transform="rotate(225)" d="M-4 1l-5-28 6-2 5 17 6-15 3 2-9 27z" /><path transform="rotate(270)" d="M-4 1l-5-28 6-2 5 17 6-15 3 2-9 27z" /><path transform="rotate(315)" d="M-4 1l-5-28 6-2 5 17 6-15 3 2-9 27z" /></g>
+      <circle r="8" fill="#155653" stroke="url(#alloy)" stroke-width="2.5" /><circle r="3" fill="#ffc955" />
     </g>
   </defs>
   <g transform="rotate(-5 280 120)" stroke-linejoin="round">
-    <ellipse cx="279" cy="204" rx="249" ry="9" fill="#202331" opacity=".22"/>
-    <path d="M36 142l162-12 315-11-6 24-68 23-302 11-97-17z" fill="#292c38" stroke="#1b2030" stroke-width="4"/>
-    <path d="M41 128l38-20 84-6 43-60q46-14 124-13l57 15 34 61 54 8 16 17-5 27-49 15-284 5-106-14z" fill="url(#enamel)" stroke="#262932" stroke-width="4.5"/>
+    <ellipse cx="279" cy="204" rx="249" ry="9" fill="#202331" opacity=".22" />
+    <g id="build-frame"><path d="M36 142l162-12 315-11-6 24-68 23-302 11-97-17z" fill="#292c38" stroke="#1b2030" stroke-width="4" /></g>
+    <g id="build-shell"><path d="M41 128l38-20 84-6 43-60q46-14 124-13l57 15 34 61 54 8 16 17-5 27-49 15-284 5-106-14z" fill="url(#enamel)" stroke="#262932" stroke-width="4.5" /></g>
     <g clip-path="url(#shell)">
-      <path d="M12 114l517-34-13 12-461 40z" fill="#fff3cf" opacity=".37"/>
-      <path d="M15 151l111 4 401-56-6 32-357 52-143-10z" fill="#155653" opacity=".45"/>
-      <path d="M179 151l65-46 52-4-64 54zm77-4 67-48h15l-63 48z" fill="#ffc955"/>
-      <path d="m230 105-16 32 9 17 95-11 25-42m-14 4 9-1" fill="none" stroke="#155653" stroke-width="2"/>
-      <path d="M29 157l77 8 398-27-13 10-353 33-110-9z" fill="#303540"/>
-      <path d="m184 168 197-22-15 5-174 21z" fill="#ffc955"/>
-      <path d="M93 177a43 45 0 1 1 86 0m177 -8a42 43 0 1 1 84 0" fill="#222431" stroke="#ffc955" stroke-width="3"/>
+      <path d="M12 114l517-34-13 12-461 40z" fill="#fff3cf" opacity=".37" />
+      <path d="M15 151l111 4 401-56-6 32-357 52-143-10z" fill="#155653" opacity=".45" />
+      <path d="M179 151l65-46 52-4-64 54zm77-4 67-48h15l-63 48z" fill="#ffc955" />
+      <path d="m230 105-16 32 9 17 95-11 25-42m-14 4 9-1" fill="none" stroke="#155653" stroke-width="2" />
+      <path d="M29 157l77 8 398-27-13 10-353 33-110-9z" fill="#303540" />
+      <path d="m184 168 197-22-15 5-174 21z" fill="#ffc955" />
+      <path d="M93 177a43 45 0 1 1 86 0m177 -8a42 43 0 1 1 84 0" fill="#222431" stroke="#ffc955" stroke-width="3" />
     </g>
-    <path d="M177 100l38-53q55-12 107-11l51 14 30 50z" fill="url(#glass)" stroke="#242c38" stroke-width="3.8"/>
-    <g clip-path="url(#windows)"><path d="m216 108 72-80h15l-70 83zm29-2 58-68h6l-52 67z" fill="#e3f6ed" opacity=".6"/><path d="m325 34-17 74" stroke="#252f3b" stroke-width="5"/></g>
-    <path d="M352 44l38-7 25 10-24 8zm-127-3 15-12 41-4 14 8-34 3z" fill="#20987b" stroke="#303443" stroke-width="4"/>
-    <path d="M44 127l36-10 32 0-7 11-56 6z" fill="#fff2c1" stroke="#35414b" stroke-width="2.5"/>
-    <g clip-path="url(#shell)"><path d="M30 142l61 4 12 6-9 7-57-5z" fill="#232936"/><path d="m39 147 52 4m-48 0 43 4" stroke="#8492a1" stroke-width="1.8"/></g>
-    <g fill="#ffe4a4" stroke="#263b39" stroke-width="3"><circle cx="64" cy="133" r="9"/><circle cx="85" cy="132" r="9"/></g><path d="m164 171 12-6-2 24-13 1zm266-4 12-5-1 24-12 2z" fill="#323945"/>
+    <g id="build-glass"><path d="M177 100l38-53q55-12 107-11l51 14 30 50z" fill="url(#glass)" stroke="#242c38" stroke-width="3.8" /><g clip-path="url(#windows)"><path d="m216 108 72-80h15l-70 83zm29-2 58-68h6l-52 67z" fill="#e3f6ed" opacity=".6" /><path d="m325 34-17 74" stroke="#252f3b" stroke-width="5" /></g></g>
+    
+    <g id="build-kit"><path d="M352 44l38-7 25 10-24 8zm-127-3 15-12 41-4 14 8-34 3z" fill="#20987b" stroke="#303443" stroke-width="4" /></g>
+    <path d="M44 127l36-10 32 0-7 11-56 6z" fill="#fff2c1" stroke="#35414b" stroke-width="2.5" />
+    <g clip-path="url(#shell)"><path d="M30 142l61 4 12 6-9 7-57-5z" fill="#232936" /><path d="m39 147 52 4m-48 0 43 4" stroke="#8492a1" stroke-width="1.8" /></g>
+    <g fill="#ffe4a4" stroke="#263b39" stroke-width="3"><circle cx="64" cy="133" r="9" /><circle cx="85" cy="132" r="9" /></g><path d="m164 171 12-6-2 24-13 1zm266-4 12-5-1 24-12 2z" fill="#323945" />
     <!-- Enamel highlights, mirror housing and inset rear marker. -->
-    <path d="M192 94l29-44 69-9-24 8-41 7-23 38z" fill="#dff3ec" opacity=".76"/>
-    <path d="M204 103l24-3 2 8-24 3z" fill="url(#enamel)" stroke="#29313e" stroke-width="2.3"/>
-    <path d="M447 113l22 3 6 7-29-4z" fill="#f28a62" stroke="#48353a" stroke-width="2"/>
-    <path d="M94 110l63-6-12 6-49 5z" fill="#ffeed1" opacity=".67"/>
-    <path d="m342 52 21 2 26 37-45-2z" fill="#314852" stroke="#1e3039" stroke-width="2"/><path d="m352 60 13 2 13 18-15-3z" fill="#899fa6"/><path d="m301 123 31-6-4 20-30 7z" fill="#fff2be"/><path d="m307 128 8-1-2 4-4 1-1 4-4 1zm11-2 8-2-3 10-4 1 2-7-4 1z" fill="#244f48"/>
-    <use href="#wheel" transform="translate(137 170) scale(0.70 0.74)"/>
-    <use href="#wheel" transform="translate(401 161) scale(0.67 0.71)"/>
+    <path d="M192 94l29-44 69-9-24 8-41 7-23 38z" fill="#dff3ec" opacity=".76" />
+    <path d="M204 103l24-3 2 8-24 3z" fill="url(#enamel)" stroke="#29313e" stroke-width="2.3" />
+    <path d="M447 113l22 3 6 7-29-4z" fill="#f28a62" stroke="#48353a" stroke-width="2" />
+    <path d="M94 110l63-6-12 6-49 5z" fill="#ffeed1" opacity=".67" />
+    <path d="m342 52 21 2 26 37-45-2z" fill="#314852" stroke="#1e3039" stroke-width="2" /><path d="m352 60 13 2 13 18-15-3z" fill="#899fa6" /><path d="m301 123 31-6-4 20-30 7z" fill="#fff2be" /><path d="m307 128 8-1-2 4-4 1-1 4-4 1zm11-2 8-2-3 10-4 1 2-7-4 1z" fill="#244f48" />
+    <g id="build-tyres"><use href="#wheel" transform="translate(137 170) scale(0.70 0.74)" /><use href="#wheel" transform="translate(401 161) scale(0.67 0.71)" /></g>
+    
   </g>
 </svg>

@@ -19,6 +19,7 @@ export const cosmeticRules = {
   appearance: oneOf(APPEARANCES),
 };
 export const learningRules = {
+  spelling: oneOf(['Easy','Medium','Hard','Expert']), incorrectLimit: between(3,12),
   difficulty: oneOf(DIFFICULTIES), hintMode: oneOf(HINT_MODES), thinkingTime: between(5, 30),
   maxHints: between(1, 3), autoSuggest: boolean, independentBonus: boolean, adaptiveDifficulty: boolean,
   readAloud: boolean, visualHelp: boolean, timers: boolean, unlimitedRetries: boolean, allowSkip: boolean,
@@ -61,6 +62,7 @@ export function makeProfile(id, cosmetics, grownUpId) {
     id, name: secondDriver ? 'Driver 2' : id === 'driver-1' ? 'Driver 1' : 'Driver', avatar: secondDriver ? 'driver' : 'helmet', color: COLORS[secondDriver ? 1 : 0],
     number: secondDriver ? '02' : '01', appearance: 'stripes', ...cosmetics,
     learning: {
+      spelling:'Easy', incorrectLimit:8,
       difficulty: secondDriver ? 'Expert' : id === 'driver-1' ? 'Year 3' : 'Year 1',
       hintMode: secondDriver ? 'Instant Help' : 'Gradual Unlock', thinkingTime: 10, maxHints: 3, autoSuggest: true,
       independentBonus: true, adaptiveDifficulty: false, readAloud: false, visualHelp: true, timers: false,

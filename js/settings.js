@@ -243,6 +243,8 @@ function grownUps(root,navigate,id,notice = '') {
     <section class="st-card st-driver-select">${avatar(p)}${select('driver','Driver to manage',opts(choices,p.id))}</section>
     <form class="st-card st-form st-learning">${subhead('Learning &amp; pit stop hints','Hint settings apply to this driver. Maths options are for future games.')}
     <div class="st-two-fields">${select('difficulty','Maths difficulty',options(DIFFICULTIES,l.difficulty))}
+    ${select('spelling','Spelling difficulty',options(['Easy','Medium','Hard','Expert'],l.spelling))}
+    ${select('incorrectLimit','Incorrect guesses per word',options(Array.from({length:10},(_,i)=>3+i),l.incorrectLimit))}
     ${select('hintMode','When hints unlock',options(HINT_MODES,l.hintMode))}
     ${select('thinkingTime','Thinking time',opts(Array.from({length:26},(_,i) => [i+5,(i+5)+' seconds']),l.thinkingTime))}
     ${select('maxHints','Hints per question',options([1,2,3],l.maxHints))}
@@ -258,7 +260,7 @@ function grownUps(root,navigate,id,notice = '') {
   on(root,'form','submit',event => {
     event.preventDefault();
     const data = new FormData(event.target);
-    const settings = {difficulty:data.get('difficulty'),hintMode:data.get('hintMode'),thinkingTime:Number(data.get('thinkingTime')),maxHints:Number(data.get('maxHints')),grownUpId:data.get('grownUpId') || null};
+    const settings = {spelling:data.get('spelling'),incorrectLimit:Number(data.get('incorrectLimit')),difficulty:data.get('difficulty'),hintMode:data.get('hintMode'),thinkingTime:Number(data.get('thinkingTime')),maxHints:Number(data.get('maxHints')),grownUpId:data.get('grownUpId') || null};
     for (const [key] of learningToggles) settings[key] = data.has(key);
     try { store.setLearning(p.id,settings); say(root,saveNotice('Learning settings saved for '+p.name+'.')); } catch(e) { say(root,e.message); }
   });

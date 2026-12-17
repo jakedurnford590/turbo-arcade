@@ -1,0 +1,26 @@
+.workshop { text-align:center; }
+.workshop form { text-align:left; color:#fff6e5; background:#202a36; border:1px solid #647282; margin:12px auto; }
+.workshop select,.workshop input { display:block; width:100%; min-height:44px; }
+.workshop button,.workshop summary { min-height:44px; }
+.workshop .bay-sign,.shop-tally { font:700 .86rem/1.35 system-ui; }
+.bay-sign { display:flex; justify-content:space-between; flex-wrap:wrap; gap:4px; margin:8px 0 4px; }
+.bay-sign span { color:#ffd979; }
+.build-bay { display:block; width:100%; max-height:22svh; background:#1c2934; border-radius:8px; }
+.word-tiles { display:flex; flex-wrap:wrap; justify-content:center; gap:3px; margin:9px auto; }
+.word-tiles b { color:#fff4d5; background:#17212c; border-bottom:3px solid #eeba60; border-radius:4px; min-width:1.15em; font:bold clamp(17px,5vw,28px)/1.4 system-ui; }
+.workshop .letters { display:grid; grid-template-columns:repeat(auto-fit,minmax(44px,1fr)); gap:4px; margin:8px 0; }
+.letters button { border:1px solid #bbc6c6; border-bottom:3px solid #8496a1; border-radius:6px; color:#182432; background:#fff4d9; font-weight:900; font-size:20px; }
+.letters button:disabled { opacity:1; background:#34414c; color:#fff; }
+.workshop details { margin-top:4px; } .workshop summary { cursor:pointer; padding:10px; }
+.shop-status,.shop-tally { margin:4px auto; overflow-wrap:anywhere; }
+.workshop .part-fit { animation:fit-part .28s ease-out; }
+.workshop .engine-start { animation:ignition .65s ease-out; }
+@keyframes fit-part { from { transform:translateY(-5px); filter:brightness(1.35); } }
+@keyframes ignition { 25% { transform:translateY(-2px); filter:brightness(1.5); } 65% { transform:translateX(-12px); } }
+
+/* Keep the workshop independent of the pale page's muted paragraph colour. */
+.workshop p,.workshop label,.workshop summary,.workshop .round-result { color:#fff6e5; }
+.workshop input,.workshop select { color:#192432; background:#fff6e5; }
+.workshop .primary { background:#ab2535; color:#fff; }
+.workshop .secondary:disabled { opacity:1; background:#364451; color:#d2dce1; }
+.workshop .secret-preview,.workshop input[name=secret] { font-size:clamp(20px,5vw,30px); font-weight:700; letter-spacing:.04em; overflow-wrap:anywhere; }

@@ -1,9 +1,9 @@
 // Change the build ID whenever a shipped asset changes.
 const PREFIX = 'finleys-turbo:' + self.registration.scope + ':';
-const CACHE = PREFIX + '2.1.4-r1';
+const CACHE = PREFIX + '2.2.2-r1';
 const ASSETS = [
   './','./index.html','./manifest.webmanifest','./css/arcade.css','./css/settings.css','./css/game.css',
-  './js/grid-game.js','./js/noughts.js','./js/match.js','./js/game-colours.js','./js/round-result.js',
+  './js/grid-game.js','./js/noughts.js','./css/workshop.css','./js/words.js','./js/word-desk.js','./js/spelling.js','./js/workshop.js','./js/workshop-rules.js','./js/workshop-art.js','./js/match.js','./js/game-colours.js','./js/round-result.js',
   './js/app.js','./js/model.js','./js/schema.js','./js/pin.js','./js/catalog.js',
   './js/settings.js','./js/avatars.js','./js/icons.js','./js/zones.js','./js/pwa.js',
   './assets/badge.svg','./assets/hero-track.svg','./assets/red-rocket.svg','./assets/blue-lightning.svg',
