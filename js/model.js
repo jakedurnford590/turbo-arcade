@@ -257,7 +257,9 @@ export function createStore(storage = browserStorage()) {
       });
     },
     // Commit both racers' receipts, stats and balances in one save.
-    finishRound(receipt, ids, winner) {
+    finishRound(receipt, ids, winner, game='noughts') {
+      if (!['noughts','four'].includes(game)) throw new Error('Unknown race.');
+      const name=game==='four'?'Four in a Row':'Noughts and Crosses';
       if (!receipt || ids.length !== 2 || !ids[0] || ids[0] === ids[1] || ![null,0,1].includes(winner)) throw new Error('Invalid round.');
       return mutate(next => {
         ids.forEach((id, index) => {
@@ -267,13 +269,35 @@ export function createStore(storage = browserStorage()) {
           driver.claimedRewards.push(receipt);
           driver.stats.gamesPlayed++;
           if (winner === index) driver.stats.gamesWon++;
-          const record = driver.gameStats.noughts || {};
+          const record = driver.gameStats[game] || {};
           const outcome = winner === null ? 'draws' : winner === index ? 'wins' : 'losses';
-          driver.gameStats.noughts = { ...record, [outcome]: (Number.isSafeInteger(record[outcome]) ? record[outcome] : 0) + 1 };
-          driver.recentGames = ['Noughts and Crosses', ...driver.recentGames.filter(name => name !== 'Noughts and Crosses')].slice(0,5);
+          driver.gameStats[game] = { ...record, [outcome]: (Number.isSafeInteger(record[outcome]) ? record[outcome] : 0) + 1 };
+          driver.recentGames = [name, ...driver.recentGames.filter(item => item !== name)].slice(0,5);
           const reward = winner === null ? REWARDS.classicDraw : winner === index ? REWARDS.classicWin : REWARDS.classicComplete;
           if (driver.learning.rewardsEnabled) credit(driver, reward);
         });
+      });
+    },
+    recordMaths(id,question,attempt,event,assisted=false) {
+      if (!question.id.startsWith('maths:') || !Number.isSafeInteger(attempt) || attempt<1 ||
+          !['retry','complete','skip'].includes(event)) throw Error('Invalid practice result.');
+      return mutate(next=>{
+        const p=findDriver(next,id), terminal=question.id;
+        const receipt=event==='retry'?terminal+':try:'+attempt:terminal;
+        if(p.claimedRewards.includes(terminal)||p.claimedRewards.includes(receipt))return;
+        p.claimedRewards.push(receipt);
+        const topics=p.gameStats.maths ||= {};
+        const year=topics[question.difficulty] ||= {};
+        const row=year[question.topic] ||= {attempted:0,completed:0,first:0,retries:0,skipped:0,independent:0,assisted:0};
+        if(attempt===1)row.attempted++;
+        if(event==='retry'){row.retries++;return;}
+        if(event==='skip'){row.skipped++;return;}
+        row.completed++;
+        if(attempt===1)row.first++;
+        row[assisted?'assisted':'independent']++;
+        p.stats.correctMathsAnswers++;
+        p.stats[assisted?'supportedMathsAnswers':'independentMathsAnswers']++;
+        if(p.learning.rewardsEnabled)credit(p,!assisted && p.learning.independentBonus?REWARDS.mathsIndependent:REWARDS.mathsSupported);
       });
     },
     // Future games pass a stable completion ID, never an arbitrary payout.

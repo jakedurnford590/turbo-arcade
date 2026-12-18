@@ -7,10 +7,10 @@ export function hintAvailable(settings, moves, shown, elapsed) {
   if (settings.hintMode === 'Gradual Unlock') return elapsed >= settings.thinkingTime * 1000;
   return settings.hintMode !== 'Attempt First' || moves > 0;
 }
-export function finishMatchRound(store, match, round) {
+export function finishMatchRound(store, match, round, game='noughts') {
   if (!round.finished || round.recorded) return;
   const winner = round.line ? round.turn : null;
-  store.finishRound('grid:'+round.id, match.players.map(p => p?.id ?? null), winner);
+  store.finishRound((game==='four'?'four:':'grid:')+round.id, match.players.map(p => p?.id ?? null), winner, game);
   if (winner === null) match.draws++;
   else match.scores[winner]++;
   round.recorded = true;

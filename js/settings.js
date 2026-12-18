@@ -1,3 +1,4 @@
+import {TOPICS,TABLES} from './maths.js';
 import { store, AVATARS, COLORS, CARS, DIFFICULTIES, HINT_MODES } from './model.js';
 import { avatar, avatarLabels } from './avatars.js';
 
@@ -227,7 +228,7 @@ const learningToggles = [
   ['visualHelp','Picture hints','Use pictures to help explain an answer.'],
   ['readAloud','Read-aloud help','Allow questions to be read aloud.'],
   ['independentBonus','Independent answer bonus','A small coin bonus for solving without a hint.'],
-  ['adaptiveDifficulty','Adaptive difficulty','Let future games adjust the challenge.'],
+  ['adaptiveDifficulty','Adaptive difficulty','Gently adjust practice numbers within this driver?s maths year.'],
   ['timers','Timed challenges','Allow deliberately selected timed modes.'],
   ['unlimitedRetries','Unlimited retries','Allow unlimited tries at a question.'],
   ['allowSkip','Question skipping','Allow a driver to move to a new question.'],
@@ -241,14 +242,18 @@ function grownUps(root,navigate,id,notice = '') {
   const choices = profiles.map(p => [p.id,p.name]);
   layout(root,'Grown-up settings','Learning choices stay with each driver. Leaving this area locks it.',`
     <section class="st-card st-driver-select">${avatar(p)}${select('driver','Driver to manage',opts(choices,p.id))}</section>
-    <form class="st-card st-form st-learning">${subhead('Learning &amp; pit stop hints','Hint settings apply to this driver. Maths options are for future games.')}
+    <form class="st-card st-form st-learning">${subhead('Learning &amp; pit stop hints','These choices apply only to this driver.')}
     <div class="st-two-fields">${select('difficulty','Maths difficulty',options(DIFFICULTIES,l.difficulty))}
+    ${select('answerFormat','Maths answers',options(['Choice','Typed'],l.answerFormat))}
     ${select('spelling','Spelling difficulty',options(['Easy','Medium','Hard','Expert'],l.spelling))}
     ${select('incorrectLimit','Incorrect guesses per word',options(Array.from({length:10},(_,i)=>3+i),l.incorrectLimit))}
     ${select('hintMode','When hints unlock',options(HINT_MODES,l.hintMode))}
     ${select('thinkingTime','Thinking time',opts(Array.from({length:26},(_,i) => [i+5,(i+5)+' seconds']),l.thinkingTime))}
     ${select('maxHints','Hints per question',options([1,2,3],l.maxHints))}
     ${select('grownUpId','Help me, …',opts([['','A grown-up'],...choices.filter(([pid]) => pid !== p.id)],l.grownUpId || ''))}</div>
+    <details><summary>Maths topics and tables</summary><p>Only topics and tables within this driver?s year are offered.</p>
+    ${[['mathsTopics',TOPICS,'Topics'],['mathsTables',TABLES,'Tables']].map(([key,items,title])=>`<fieldset><legend>${title}</legend>${items.map(x=>`<label class="math-check"><input type="checkbox" name="${key}" value="${x}" ${l[key].includes(x)?'checked':''}> ${x}</label>`).join('')}</fieldset>`).join('')}</details>
+    <details><summary>Maths practice record</summary>${Object.entries(p.gameStats.maths||{}).flatMap(([year,topics])=>Object.entries(topics).map(([topic,r])=>`<p><strong>${esc(year)} ? ${esc(topic)}</strong>: ${Number(r.completed)} of ${Number(r.attempted)} completed; ${Number(r.first)} first try, ${Number(r.retries)} extra tries, ${Number(r.skipped)} skipped. ${Number(r.independent)} independent, ${Number(r.assisted)} with help.</p>`)).join('')||'<p>No questions practised yet.</p>'}</details>
     <div class="st-toggles">${learningToggles.map(([key,label,hint]) => toggle(key,label,l[key],hint)).join('')}</div>
     ${message}<button type="submit" class="st-primary">Save learning settings</button></form>
     <section class="st-card">${subhead('Grown-up controls')}
@@ -260,7 +265,7 @@ function grownUps(root,navigate,id,notice = '') {
   on(root,'form','submit',event => {
     event.preventDefault();
     const data = new FormData(event.target);
-    const settings = {spelling:data.get('spelling'),incorrectLimit:Number(data.get('incorrectLimit')),difficulty:data.get('difficulty'),hintMode:data.get('hintMode'),thinkingTime:Number(data.get('thinkingTime')),maxHints:Number(data.get('maxHints')),grownUpId:data.get('grownUpId') || null};
+    const settings = {mathsTopics:data.getAll('mathsTopics'),mathsTables:data.getAll('mathsTables').map(Number),answerFormat:data.get('answerFormat'),spelling:data.get('spelling'),incorrectLimit:Number(data.get('incorrectLimit')),difficulty:data.get('difficulty'),hintMode:data.get('hintMode'),thinkingTime:Number(data.get('thinkingTime')),maxHints:Number(data.get('maxHints')),grownUpId:data.get('grownUpId') || null};
     for (const [key] of learningToggles) settings[key] = data.has(key);
     try { store.setLearning(p.id,settings); say(root,saveNotice('Learning settings saved for '+p.name+'.')); } catch(e) { say(root,e.message); }
   });

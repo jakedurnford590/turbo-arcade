@@ -1,9 +1,9 @@
-import {opponentColour} from './game-colours.js';
+import {raceSetup,exitLink} from './race-setup.js';
 import {roundResult} from './round-result.js';
 import {store} from './model.js';
 import {avatar} from './avatars.js';
 import {bestMoves, computerMove, nextRound, play} from './grid-game.js';
-import {createMatch, finishMatchRound, hintAvailable, resultMessage} from './match.js';
+import {finishMatchRound, hintAvailable, resultMessage} from './match.js';
 
 const escape = value => String(value).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const marks = ['X','O'];
@@ -15,34 +15,12 @@ const emblems = [
 function symbol(owner) {
   return '<span class="sr-only">'+marks[owner]+'</span><svg aria-hidden="true" viewBox="0 0 48 48">'+emblems[owner]+'</svg>';
 }
-const bot = {name:'Computer',number:'CPU',avatar:'robot',selectedCar:'blue-lightning'};
-const exitLink = '<a class="secondary" href="#game-zone">Return to Game Zone</a>';
-
 export function openGrid(root) {
   let racers, match, round, timer, shown, since, placed, result;
-  const driver = store.active;
-  const partners = store.state.profiles.filter(p => p.id !== driver.id);
-  root.innerHTML = `<section class="grid-game setup-game"><h1>Noughts and Crosses</h1><p>Get three of your marks in a row to win.</p>
-    <form class="st-page st-card st-form"><label>Race against <select name="mode"><option value="solo">Computer</option><option value="local" ${partners.length?'':'disabled'}>Another driver</option></select></label>
-    <label data-solo>Computer difficulty <select name="difficulty"><option>Easy</option><option>Medium</option><option>Hard</option></select></label>
-    <label data-local hidden>Second driver <select name="partner">${partners.map(p=>`<option value="${escape(p.id)}" ${p.id===store.state.partnerId?'selected':''}>${escape(p.name)} · #${escape(p.number)}</option>`).join('')}</select></label>
-    <label data-local hidden><input type="checkbox" name="hints"> We both agree to use Pit Stop Hints</label>
-    <button class="primary">Start round</button></form>${exitLink}</section>`;
-  const form = root.querySelector('form');
-  form.onchange = () => {
-    const local = form.elements.mode.value === 'local';
-    form.querySelector('[data-solo]').hidden = local;
-    form.querySelectorAll('[data-local]').forEach(el => el.hidden = !local);
-  };
-  form.onsubmit = e => {
-    e.preventDefault();
-    const local = form.elements.mode.value === 'local';
-    const partner = local ? partners.find(p=>p.id===form.elements.partner.value) : null;
-    if (local && !partner) return;
-    match = createMatch(driver,partner,form.elements.difficulty.value,!local || form.elements.hints.checked);
-    racers = [driver, {...(partner || bot), color:opponentColour(driver.color, partner?.color)}];
-    start();
-  };
+  const driver=store.active;
+  raceSetup(root,'Noughts and Crosses','Get three of your marks in a row to win.',(session,players)=>{
+    match=session;racers=players;start();
+  });
   function start() {
     round = nextRound(match);
     placed = null;
@@ -82,7 +60,7 @@ export function openGrid(root) {
     root.innerHTML = `<section class="grid-game arcade-arena ${done?'finished':''}"><h1>Noughts and Crosses</h1><div class="racers">${racers.map((p,i)=>{
       return `<div class="racer ${!done && i===t?'on-turn':''}" style="--paint:${p.color}">${avatar(p)}<div><strong>${escape(p.name)}</strong><small>${marks[i]} · #${escape(p.number)}</small></div><b aria-label="${match.scores[i]} wins">${match.scores[i]}</b><img class="race-car" src="./assets/${p.selectedCar}.svg" alt=""></div>`;
     }).join('')}</div><small>Round ${match.rounds} · Draws: ${match.draws}</small>
-    <p class="turn-note ${newTurn?'turn-in':''}" style="--paint:${racers[t].color}" role="status">${done ? "Round complete" : escape((current||bot).name)+'’s turn · '+marks[t]}</p>
+    <p class="turn-note ${newTurn?'turn-in':''}" style="--paint:${racers[t].color}" role="status">${done ? "Round complete" : escape(racers[t].name)+'’s turn · '+marks[t]}</p>
     <div class="race-board" aria-label="Playing board">${round.board.map((owner,i)=>{
       const marked = owner !== null;
       const hint = shown===3 ? i===target : useful.includes(i);

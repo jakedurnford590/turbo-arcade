@@ -1,0 +1,69 @@
+.practice {margin:auto;max-width:560px;}.practice header,.practice-meta {display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;}
+.practice header span,.practice-meta {color:#ffdc91;font-weight:700;}.practice h1 {font-size:clamp(26px,6vw,40px);}
+.practice p,.practice label,.practice summary {color:#fff6e5;}.practice label {display:block;font-weight:700;}
+.practice select,.practice input:not([type=checkbox]) {display:block;width:100%;min-height:46px;font:inherit;color:#1a2631;background:#fff7df;border-radius:6px;padding:7px;}
+.practice-form,.practice-card {display:grid;gap:12px;margin:12px 0;padding:16px;background:#202b38;border:1px solid #657587;border-radius:10px;}
+.practice .primary {background:#a92032;color:white;}
+.practice-card h2 {font-size:clamp(23px,5vw,32px);line-height:1.24;overflow-wrap:anywhere;}.practice-card [data-feedback]:empty {display:none;}
+.practice-options {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;}
+.practice-options button {min-height:48px;border-radius:7px;background:#fff4d8;color:#182331;border:0;border-bottom:4px solid #cda976;font-size:1.15rem;font-weight:bold;}
+.practice summary,.math-check {padding:10px 4px;min-height:44px;}.math-check {display:inline-flex;align-items:center;gap:4px;margin-right:8px;}
+.practice details,.practice [data-entry] button {margin-top:8px;}.practice .round-result {animation:turn-in .25s ease-out;}
+/* The car runs along a rail shortened by its own width, so even the finish fits. */
+.course {--sky:#84cde2;--horizon:#e4f3c2;--kerb:#cb453e;--car:clamp(120px,44%,208px);
+  position:relative;isolation:isolate;overflow:hidden;height:clamp(166px,43vw,212px);margin:12px 0;border:2px solid #697586;border-radius:12px;background:linear-gradient(var(--sky),var(--horizon) 66%);box-shadow:inset 0 1px 1px #fff9,0 5px 12px #090e1855;}
+.course-1 {--sky:#f6a16b;--horizon:#ffe3ae;--kerb:#e28824;}
+.course-2 {--sky:#171936;--horizon:#8261a6;--kerb:#31bbbc;}
+.course-3 {--sky:#83c1dc;--horizon:#f1fbff;--kerb:#3684af;}
+.course figcaption {position:absolute;z-index:2;top:7px;left:7px;right:7px;display:flex;align-items:center;justify-content:space-between;gap:4px;pointer-events:none;}
+.course figcaption>* {padding:4px 8px;border-radius:4px;background:#182737;color:#fff7de;font-size:.8rem;}
+.course figcaption strong {border-left:4px solid #ffc65f;text-transform:uppercase;letter-spacing:.045em;}
+.course-view {position:absolute;inset:0;width:100%;height:63%;}
+.course .far {animation:pass-scenery 180s var(--drift) linear infinite;}
+.course .near {animation:pass-scenery 100s var(--drift) linear infinite;}
+@keyframes pass-scenery {to{transform:translateX(-100%)}}
+.guardrail {position:absolute;top:54%;height:7%;width:100%;background:linear-gradient(#d8e7ed 0 20%,#566575 21% 50%,#bdccd1 52% 68%,transparent 69%),repeating-linear-gradient(90deg,transparent 0 20px,#455466 21px 24px);}
+.road {position:absolute;inset:61% 0 0;background:repeating-linear-gradient(125deg,var(--kerb) 0 14px,#f6e9d9 15px 29px) top/100% 5px no-repeat,repeating-linear-gradient(90deg,#dedfce 0 24px,transparent 25px 58px) center 72%/100% 2px no-repeat,repeating-linear-gradient(13deg,#ffffff08 0 1px,transparent 1px 4px),linear-gradient(#5e6268,#343941 64%,#454a50);border-bottom:4px solid #bfc6bf;}
+.stripe-end {position:absolute;left:91%;top:63%;bottom:3%;width:10px;transform:skew(-15deg);background:repeating-conic-gradient(#fff8df 0 25%,#212633 0 50%) 0 0/10px 10px;}
+.driving-line {position:absolute;left:2%;bottom:7%;width:calc(97% - var(--car));}
+.driver-car {position:relative;transform:translateX(var(--pos));}
+.driver-car svg {display:block;width:var(--vehicle-width);height:auto;transform:scaleX(-1);filter:drop-shadow(-2px 5px 2px #10182088);animation:engine-idle 2.6s ease-in-out infinite;}
+.course {container-type:inline-size;}
+.driving-line {--vehicle-width:clamp(120px,44cqw,208px);}
+@keyframes engine-idle {50%{transform:scaleX(-1) translateY(-1px)}}
+.accelerate .driver-car,.coast .driver-car,.chequered .driver-car {animation:stage-drive .8s cubic-bezier(.3,.08,.18,1) both;}
+@keyframes stage-drive {from{transform:translateX(var(--prev))}to{transform:translateX(var(--pos))}}
+.accelerate .hub-spin,.chequered .hub-spin {animation:hub-roll .75s ease-out;}
+@keyframes hub-roll {from{transform:rotate(270deg)}}
+.accelerate .exhaust,.chequered .exhaust {position:absolute;bottom:22%;left:0;width:34px;height:10px;transform-origin:right;background:linear-gradient(95deg,transparent,#d7eff1 90%);clip-path:polygon(0 16%,100% 40%,83% 69%,15% 100%,50% 63%);animation:puff .75s ease-out both;}
+.boost .exhaust {width:52px;background:linear-gradient(90deg,transparent,#7ce2ff,#ffe096);}
+.accelerate .driver-car:before {content:"";position:absolute;bottom:44%;left:-16px;width:35px;height:8px;border-block:2px solid #ffffdf;animation:puff .65s ease-out both;}
+@keyframes puff {from{opacity:0;transform:scaleX(.3)}35%{opacity:.9}to{opacity:0;transform:translateX(-15px)}}
+.grid-lights {position:absolute;right:6px;bottom:5px;display:flex;align-items:center;gap:5px;padding:3px 5px;background:#172435;border:1px solid #89959b;border-radius:8px;}
+.grid-lights i {width:11px;height:11px;border-radius:50%;background:#ff6f66;animation:grid-signal .35s both;}
+.grid-lights i:nth-child(2){background:#ffce65;animation-delay:.45s;}
+.grid-lights i:nth-child(3){background:#8be6a3;animation-delay:.9s;}
+@keyframes grid-signal {from{opacity:.2}to{opacity:1}}
+.practice .grid-lights button,.practice .motion-toggle {background:#2e4051;color:#fff;border:1px solid #8498aa;border-radius:6px;min-height:44px;padding:4px 9px;font:inherit;font-size:.85rem;}
+.motion-toggle[aria-pressed=true] {box-shadow:inset 0 -3px #a8ead4;}
+.practice-meta span {background:#213e4d;color:#c7f3ff;border-left:4px solid #64cbd9;border-radius:4px;padding:4px 9px;}
+.practice .practice-card {background:linear-gradient(145deg,#24384a,#1b2532);box-shadow:inset 0 1px #71869544;}
+.practice .practice-card h2 {margin:.15em 0;font-size:clamp(26px,6vw,38px);}
+.practice .question-in {animation:question-arrive .22s ease-out;}
+@keyframes question-arrive {from{transform:translateY(4px);opacity:.8}}
+.practice-options button:active {background:#ffe4a6;}
+.reward-dash {display:flex;gap:8px;flex-wrap:wrap;margin:12px 0;}
+.reward-dash span {position:relative;background:#112838;color:#e6f7fc;border:1px solid #667f89;border-radius:7px;padding:6px 12px;font-variant-numeric:tabular-nums;}
+.reward-dash span+span {color:#ffe2a0;}
+.coin-arrival:before {content:"";position:absolute;top:5px;left:8px;width:12px;height:12px;border-radius:50%;background:#ffca51;border:2px solid #fff0a7;animation:bank-coin .55s ease-in both;}
+@keyframes bank-coin {from{transform:translate(-35px,-28px)}75%{opacity:1}to{transform:translate(10px,2px) scale(.5);opacity:0}}
+.podium {text-align:center;font-size:2.6rem;animation:question-arrive .4s ease-out;}
+.chequered:after {content:"";position:absolute;right:9%;top:38%;width:32px;height:22px;border-left:2px solid #273650;background:repeating-conic-gradient(#fff5df 0 25%,#253041 0 50%) 0 0/10px 10px;transform-origin:left;animation:flag-wave .9s ease-in-out 2;}
+@keyframes flag-wave {50%{transform:skewY(-10deg) scaleX(.85)}}
+.victory-sparks {position:absolute;top:25%;width:100%;text-align:center;color:#fff4ac;text-shadow:1px 1px #805619;pointer-events:none;animation:finish-sparks 1.5s ease-out both;}
+@keyframes finish-sparks {from{transform:translateY(2px);opacity:0}30%{opacity:1}to{transform:translateY(-16px);opacity:0}}
+.practice-paused .practice *, .practice-paused .practice *:before,.practice-paused .practice *:after {animation-play-state:paused!important;}
+html[data-reduced-motion] .practice *, html[data-reduced-motion] .practice *:before,html[data-reduced-motion] .practice *:after {animation:none!important;transition:none!important;}
+@media(prefers-reduced-motion:reduce){.practice *,.practice *:before,.practice *:after {animation:none!important;transition:none!important;}}
+@media(prefers-reduced-motion:reduce){.exhaust,.victory-sparks,.coin-arrival:before,.accelerate .driver-car:before{display:none;}}
+html[data-reduced-motion] .practice :is(.exhaust,.victory-sparks),html[data-reduced-motion] .practice :is(.coin-arrival,.accelerate .driver-car):before {display:none;}
