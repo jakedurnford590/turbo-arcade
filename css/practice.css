@@ -67,3 +67,40 @@ html[data-reduced-motion] .practice *, html[data-reduced-motion] .practice *:bef
 @media(prefers-reduced-motion:reduce){.practice *,.practice *:before,.practice *:after {animation:none!important;transition:none!important;}}
 @media(prefers-reduced-motion:reduce){.exhaust,.victory-sparks,.coin-arrival:before,.accelerate .driver-car:before{display:none;}}
 html[data-reduced-motion] .practice :is(.exhaust,.victory-sparks),html[data-reduced-motion] .practice :is(.coin-arrival,.accelerate .driver-car):before {display:none;}
+.maths-pit {margin:10px 0;padding:12px;border:1px solid #778b98;border-left:4px solid #ffce64;border-radius:10px;background:#182c39;color:#fff6df;overflow-wrap:anywhere;}
+.maths-pit button {min-height:44px;margin:5px 2px 2px 0;}
+.maths-pit small {display:block;color:#ffdf9c;}
+.maths-pit section {padding-top:8px;}
+.pit-demo {margin:8px 0;padding:10px;border-radius:8px;background:#263e4e;color:#eafaff;}
+.pit-chip {display:inline-block;background:#142532;color:#ffdf9c;border:1px solid #879998;border-radius:6px;padding:4px;margin:2px;}
+.pit-chip small {display:block;}
+.pit-bar {height:22px;border:1px solid #d6eced;border-radius:3px;background:repeating-linear-gradient(90deg,transparent 0 calc(var(--part) - 1px),#162532 0 var(--part)),linear-gradient(90deg,#ffc85c var(--filled),#43576a 0);}
+.pit-clock {width:90px;color:#ffe1a7;}
+.prix-circuit{position:relative;overflow:hidden;border-radius:12px;border:2px solid #8e9ba4;margin:10px 0;background:#9ebed2}
+.race-land{height:40px;position:relative;background:linear-gradient(#659dc1,#f8e5b6)}
+.race-land svg{height:100%}.race-map{width:100%;height:auto}
+.race-flame{opacity:0}.revving .race-flame{opacity:.85}
+.race-seat{display:inline-flex;align-items:center;gap:4px;border-bottom:3px solid;padding:4px;margin:3px;background:#1c2d39;color:white}
+.race-seat img{width:58px}.race-seat svg,.grandprix .driver-badge{width:30px;height:30px}
+.race-order{list-style:none;display:flex;flex-wrap:wrap;gap:5px;padding:0;margin:6px 0;font-size:.85rem;color:#fff5de}
+.race-order li{background:#253747;border-radius:5px;padding:4px 7px}.race-order strong{color:#ffe093}
+.grandprix [data-turn]{margin-top:12px}.grandprix button{min-height:44px}.signal-strip{display:flex;gap:6px;margin:10px 0}
+.signal-strip i{width:16px;height:16px;border-radius:100%;background:#ff6154;animation:grid-signal .4s both}
+.signal-strip i:nth-child(2){animation-delay:.6s;background:#ffd460}.signal-strip i:nth-child(3){animation-delay:1.3s;background:#89ecaa}
+@media(prefers-reduced-motion:reduce){.race-flame{display:none}}
+html[data-reduced-motion] .race-flame{display:none}
+
+.grandprix {max-width:760px;}
+.prix-circuit {width:100%;background:#263947;box-shadow:0 5px 16px #10172166;}
+.prix-circuit .race-map {display:block;width:100%;aspect-ratio:400/186;}
+.prix-circuit .race-land {height:clamp(40px,8vw,60px);}
+.grandprix .race-order {display:grid;gap:3px;list-style:none;margin:8px 0;}
+.grandprix .race-order li {display:grid;grid-template-columns:2em minmax(0,1fr) minmax(35px,.65fr) auto;align-items:center;gap:6px;padding:4px 8px;}
+.race-order progress {width:100%;height:8px;accent-color:#ffd064;}
+.seat-name {border-left:4px solid var(--seat);padding-left:6px;overflow-wrap:anywhere;}
+.grandprix .practice-card h2 {font-size:clamp(19px,4.5vw,28px);font-family:var(--body);line-height:1.28;}
+.grandprix .practice-card h2 small {display:block;font-size:.85rem;color:#ffdc91;}
+.grandprix .practice-card {gap:8px;padding:12px;}
+.prix-circuit [data-model]{filter:drop-shadow(0 1px 1px #10151c);}
+
+.prix-circuit .race-land {background:linear-gradient(var(--sky),var(--horizon));}

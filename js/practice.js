@@ -1,7 +1,8 @@
+import {mountMathsHints} from './maths-hints.js';
 import {CARS} from './catalog.js';
 import {raceScene,courses} from './practice-track.js';
 import {store} from './model.js';
-import {available,generate,correct,adapt} from './maths.js';
+import {available,generate,correct,adapt,completeInput} from './maths.js';
 import {roundResult,escapeText as esc} from './round-result.js';
 
 const exit='<a class="secondary" href="#maths-racing">Leave practice</a>';
@@ -14,6 +15,7 @@ export function openPractice(root){
   const pick=list=>list[Math.floor(Math.random()*list.length)];
   const options=items=>items.map(x=>`<option>${esc(x)}</option>`).join('');
   const car=CARS.find(c=>c.id===driver.selectedCar);
+  let hints;
   let course,baseline,streak,lights,animation,sessionStart;
   const motion=()=>!document.documentElement.hasAttribute('data-reduced-motion') && !matchMedia('(prefers-reduced-motion: reduce)').matches;
   function pause(){
@@ -43,6 +45,7 @@ export function openPractice(root){
     return `<div class="reward-dash" role="group" aria-label="Driver totals: ${after.xp} XP and ${after.coins} coins"><span aria-hidden="true">XP <b data-start="${before.xp}" data-total="${after.xp}">${after.xp}</b></span><span aria-hidden="true" class="${after.coins>before.coins?'coin-arrival':''}">Coins <b data-start="${before.coins}" data-total="${after.coins}">${after.coins}</b></span></div>`;
   }
   function frame(content){
+    hints?.stop();
     clearTimeout(lights);cancelAnimationFrame(animation);
     root.innerHTML=`<section class="practice arcade-arena"><header><h1>Maths Practice</h1><span>${esc(driver.name)} · ${learning.difficulty}</span><button type="button" class="motion-toggle" data-motion aria-pressed="${store.state.settings.reducedMotion}">Reduce motion</button></header>${content}</section>`;
     bindMotion();
@@ -93,8 +96,12 @@ export function openPractice(root){
       ${typed?`<form data-entry><label>${q.answerType==='fraction'?'Your fraction (for example, 1/2)':q.answerType==='money'?'Your answer in pounds':'Your answer'}<input name="answer" required maxlength="24" inputmode="${['decimal','money','fraction'].includes(q.answerType)?'decimal':'numeric'}" autocomplete="off"></label>
       ${q.answerType==='fraction'?'<button type="button" class="secondary" data-slash>Insert /</button>':''}<button class="primary">Check answer</button></form>`:`<div class="practice-options">${q.options.map((v,i)=>`<button data-answer="${i}">${esc(v)}</button>`).join('')}</div>`}
       <p role="status" data-feedback></p></section>
-      <details><summary>Grown-up assistance</summary><p>Read the question together. If someone helps solve it, record that below. The standard reward stays the same.</p><label><input type="checkbox" data-help> I had help solving this one</label></details>
+      <aside class="maths-pit"></aside><details><summary>Grown-up assistance</summary><p>Read the question together. If someone helps solve it, record that below. The standard reward stays the same.</p><label><input type="checkbox" data-help> I had help solving this one</label></details>
       <div class="button-row">${learning.allowSkip?'<button class="secondary" data-skip>Skip question</button>':''}${exit}</div>`);
+    hints=mountMathsHints(find('.maths-pit'),q,learning,()=>tries,stage=>{
+      assisted=true;
+      store.recordMathsHint(driver.id,q,stage);
+    });
     const signals=find('.grid-lights');
     if(signals){find('[data-lights]').onclick=()=>signals.remove();lights=setTimeout(()=>signals.remove(),1600);}
     find('h2').focus({preventScroll:true});
@@ -112,8 +119,12 @@ export function openPractice(root){
   }
   function submit(input){
     if(resolved)return;
+    if(!completeInput(q,input)){
+      find('[data-feedback]').textContent='Finish writing your answer, then try it.';
+      return;
+    }
     if(correct(q,input)){resolve(true);return;}
-    streak=0;tries++;
+    streak=0;tries++;hints.refresh();
     summary.retries++;
     store.recordMaths(driver.id,q,tries,'retry',assisted);
     const box=find('[data-feedback]');
@@ -147,5 +158,5 @@ export function openPractice(root){
     countUp();find('[data-again]').onclick=launch;find('[data-topic]').onclick=setup;
   }
   setup();
-  return ()=>{document.removeEventListener('visibilitychange',pause);root.classList.remove('practice-paused');clearTimeout(lights);cancelAnimationFrame(animation);};
+  return ()=>{hints?.stop();document.removeEventListener('visibilitychange',pause);root.classList.remove('practice-paused');clearTimeout(lights);cancelAnimationFrame(animation);};
 }

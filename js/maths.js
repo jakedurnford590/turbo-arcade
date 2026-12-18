@@ -41,6 +41,9 @@ function rational(input,money){
   const [whole,fraction='']=s.split('.');
   return [BigInt(whole+fraction),10n**BigInt(fraction.length)*unit];
 }
+export function completeInput(q,input){
+  return q.answerType==='shape'?q.options.includes(input):!!rational(input,q.answerType==='money');
+}
 export function correct(q,input){
   if(q.answerType==='shape')return input===q.answer;
   const a=rational(q.answer,q.answerType==='money'), b=rational(input,q.answerType==='money');
@@ -135,7 +138,7 @@ export function generate({difficulty,topic,table,complexity=4,random=Math.random
     case 'Time':{
       const h=num(1,11);
       if(year===1){value=h+1;model={operation:'add',operands:[h,1]};text=`It is ${h} o’clock. What hour will it be in one hour?`;explanation=`Count on one hour: ${h}, then ${value}.`;}
-      else {const m=year===2?pick([5,10,15,30]):num(1,59);sum(60,m,true);text=`Practice starts at ${h}:${String(m).padStart(2,'0')} and ends at ${h+1}:00. How many minutes is that?`;explanation=`An hour has 60 minutes. ${explanation}`;}break;
+      else {const m=year===2?pick([5,10,15,30]):num(1,59);sum(60,m,true);text=`Practice starts at ${h}:${String(m).padStart(2,'0')} and ends at ${h+1}:00. How many minutes is that?`;explanation=`An hour has 60 minutes. ${explanation}`;}model.hour=h;break;
     }
     case 'Measurements':{
       if(year<=2){sum(a+b,b,true);text=`One ramp is ${a+b} cm long. Another is ${b} cm. How many centimetres longer is the first?`;}

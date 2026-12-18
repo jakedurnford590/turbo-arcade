@@ -1,11 +1,11 @@
 // Change the build ID whenever a shipped asset changes.
 const PREFIX = 'finleys-turbo:' + self.registration.scope + ':';
-const CACHE = PREFIX + '3.1.1-r1';
+const CACHE = PREFIX + '3.3.1-r1';
 const origin = new URL(self.registration.scope);
 const development = ['localhost','127.0.0.1','[::1]'].includes(origin.hostname) && origin.port === '8080';
 const ASSETS = [
   './','./index.html','./manifest.webmanifest','./css/arcade.css','./css/settings.css','./css/game.css',
-  './js/practice-track.js','./js/practice.js','./js/maths.js','./css/practice.css','./js/four.js','./js/four-rules.js','./js/four-worker.js','./js/race-setup.js','./css/four.css','./js/grid-game.js','./js/noughts.js','./css/workshop.css','./js/words.js','./js/word-desk.js','./js/spelling.js','./js/workshop.js','./js/workshop-rules.js','./js/workshop-art.js','./js/match.js','./js/game-colours.js','./js/round-result.js',
+  './js/racing-sprites.js','./js/racing.js','./js/racing-track.js','./js/racing-rules.js','./js/maths-hints.js','./js/practice-track.js','./js/practice.js','./js/maths.js','./css/practice.css','./js/four.js','./js/four-rules.js','./js/four-worker.js','./js/race-setup.js','./css/four.css','./js/grid-game.js','./js/noughts.js','./css/workshop.css','./js/words.js','./js/word-desk.js','./js/spelling.js','./js/workshop.js','./js/workshop-rules.js','./js/workshop-art.js','./js/match.js','./js/game-colours.js','./js/round-result.js',
   './js/app.js','./js/model.js','./js/schema.js','./js/pin.js','./js/catalog.js',
   './js/settings.js','./js/avatars.js','./js/icons.js','./js/zones.js','./js/pwa.js',
   './assets/badge.svg','./assets/hero-track.svg','./assets/red-rocket.svg','./assets/blue-lightning.svg',

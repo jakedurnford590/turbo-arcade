@@ -278,7 +278,32 @@ export function createStore(storage = browserStorage()) {
         });
       });
     },
-    recordMaths(id,question,attempt,event,assisted=false) {
+    finishGrandPrix(receipt,results){
+      if(!receipt.startsWith('grandprix:')||!results.length||results.length>2||
+        new Set(results.map(r=>r.id)).size!==results.length||results.some(r=>![1,2,3,4].includes(r.position)))throw Error('Invalid race result.');
+      return mutate(next=>{
+        for(const {id,position} of results){
+          const p=findDriver(next,id);
+          if(p.claimedRewards.includes(receipt))continue;
+          p.claimedRewards.push(receipt);
+          p.stats.gamesPlayed++;
+          if(position===1)p.stats.gamesWon++;
+          if(p.learning.rewardsEnabled)credit(p,{xp:35-5*position,coins:30-5*position});
+          p.recentGames=['Maths Racing',...p.recentGames.filter(n=>n!=='Maths Racing')].slice(0,5);
+        }
+      });
+    },
+    recordMathsHint(id,question,stage){
+      if(![1,2,3].includes(stage))throw Error('Unknown hint stage.');
+      return mutate(next=>{
+        const driver=findDriver(next,id), receipt=question.id+':hint:'+stage;
+        if(driver.claimedRewards.includes(receipt)||driver.claimedRewards.includes(question.id))return;
+        driver.claimedRewards.push(receipt);
+        const totals=driver.gameStats.mathsHints ||= {};
+        totals[stage]=(totals[stage]||0)+1;
+      });
+    },
+    recordMaths(id,question,attempt,event,assisted=false,activity='practice') {
       if (!question.id.startsWith('maths:') || !Number.isSafeInteger(attempt) || attempt<1 ||
           !['retry','complete','skip'].includes(event)) throw Error('Invalid practice result.');
       return mutate(next=>{
@@ -297,7 +322,7 @@ export function createStore(storage = browserStorage()) {
         row[assisted?'assisted':'independent']++;
         p.stats.correctMathsAnswers++;
         p.stats[assisted?'supportedMathsAnswers':'independentMathsAnswers']++;
-        if(p.learning.rewardsEnabled)credit(p,!assisted && p.learning.independentBonus?REWARDS.mathsIndependent:REWARDS.mathsSupported);
+        if(activity==='practice' && p.learning.rewardsEnabled)credit(p,!assisted && p.learning.independentBonus?REWARDS.mathsIndependent:REWARDS.mathsSupported);
       });
     },
     // Future games pass a stable completion ID, never an arbitrary payout.

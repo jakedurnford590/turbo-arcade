@@ -64,7 +64,7 @@ function trackside(i){
     default:return [18,56,144,175,234,340,378,451,511,584].map((x,i)=>`<g transform="translate(${x} ${i%3*5})"><path d="M0 87l11-19H5l11-23 13 23h-7l12 19z" fill="#3c6c79"/><path d="m10 58 6-13 7 13-8-3z" fill="#effaff"/></g>`).join('');
   }
 }
-function scenery(i){
+export function scenery(i){
   // Repeated scenery makes the small parallax translation seamless.
   return `<svg class="course-view" viewBox="0 0 640 104" preserveAspectRatio="none" aria-hidden="true"><defs><g id="far">${distant[i]}</g><g id="near">${trackside(i)}</g></defs><g class="far"><use href="#far"/><use href="#far" x="640"/></g><g class="near"><use href="#near"/><use href="#near" x="640"/></g></svg>`;
 }
